@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hộp Kỷ Niệm Bí Mật - Tui & Người đẹp ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Thiết lập font chữ Quicksand thân thiện và tối ưu cảm ứng */
+    * {
+      font-family: 'Quicksand', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #dbeafe 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Hiệu ứng bong bóng nền trôi nhẹ nhàng */
+    @keyframes floatSlow {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-28px) scale(1.08); }
+    }
+    .bg-bubble {
+      animation: floatSlow 9s infinite ease-in-out alternate;
+    }
+
+    /* Hiệu ứng xuất hiện thẻ nội dung */
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hiệu ứng nhún nhẹ cho biểu tượng chính */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-gentle-bounce {
+      animation: gentleBounce 2.2s infinite ease-in-out;
+    }
+
+    /* Hiệu ứng mở khóa hộp lời nhắn */
+    @keyframes revealNote {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal-note {
+      animation: revealNote 0.5s ease forwards;
+    }
+
+    /* Hiệu ứng tim và bong bóng bay lên khi mở khóa */
+    @keyframes flyUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-240px) scale(1.35) rotate(15deg); opacity: 0; }
+    }
+    .floating-particle {
+      position: fixed;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 50;
+      animation: flyUp 2.4s ease-out forwards;
+    }
+
+    /* Tùy chỉnh thanh trượt (range slider) cho chặng 6 */
+    input[type="range"].shy-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #dbeafe;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].shy-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      border: 3px solid #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].shy-slider::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+    }
+    input[type="range"].shy-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      border: 3px solid #ffffff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="text-slate-800 flex items-center justify-center p-4 sm:p-6 relative">
+
+  <!-- Các vòng tròn nền trang trí dịu mắt -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="bg-bubble absolute -top-12 -left-12 w-56 h-56 rounded-full bg-blue-300/25 blur-sm"></div>
+    <div class="bg-bubble absolute bottom-10 -right-10 w-44 h-44 rounded-full bg-sky-300/25 blur-sm" style="animation-delay: 2s;"></div>
+    <div class="bg-bubble absolute top-1/2 left-6 w-28 h-28 rounded-full bg-indigo-200/30 blur-sm" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Khung chứa ứng dụng chính -->
+  <main class="relative z-10 w-full max-w-md mx-auto">
+    <!-- Thanh tiến trình 6 chặng -->
+    <div id="progressWrap" class="hidden mb-4 bg-white/75 backdrop-blur-md px-4 py-3 rounded-2xl shadow-sm border border-white/80 flex items-center justify-between gap-3">
+      <div class="flex-1 h-2.5 bg-blue-100 rounded-full overflow-hidden">
+        <div id="progressFill" class="h-full w-0 bg-gradient-to-r from-sky-400 to-blue-600 rounded-full transition-all duration-500 ease-out"></div>
+      </div>
+      <span id="progressText" class="text-xs sm:text-sm font-bold text-blue-600 whitespace-nowrap">0 / 6</span>
+    </div>
+
+    <!-- Vùng hiển thị động cho từng màn chơi -->
+    <div id="app"></div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU CÂU CHUYỆN & CÁC CHẶNG TƯƠNG TÁC (Tui & Người đẹp)
+    // =========================================================================
+    const STORY_DATA = {
+      intro: {
+        badge: "Gửi riêng cho Người đẹp ✨",
+        emoji: "🫧",
+        title: "Có 6 mảnh ghép bí mật đang chờ Người đẹp mở khóa...",
+        desc: "Không phải văn mẫu ChatGPT đâu nha, toàn bộ là chuyện thật của tụi mình đó. Sẵn sàng nghịch thử chưa nào?",
+        btnText: "Bắt đầu khám phá 🚀"
+      },
+      steps: [
+        {
+          // Chặng 1: Trắc nghiệm vui
+          badge: "Chặng 1 / 6 • Nồi lẩu gỡ tin đồn",
+          emoji: "🍲",
+          title: "Nồi lẩu gỡ tin đồn",
+          desc: "Hồi trước ở lớp tự nhiên có tin đồn tui có người yêu rồi. Nhờ pha 'kiến tạo' nào mà Người đẹp mới biết sự thật để gỡ bỏ tin đồn này?",
+          gameType: "quiz",
+          options: [
+            { text: "A. Nhờ tui lên loa phát thanh trường đính chính", reply: "Làm gì tới mức đó Người đẹp ơi 😂 Thử chọn lại đi!" },
+            { text: "B. Hôm đi ăn lẩu, có bạn trong nhóm hỏi tui có ny chưa nên Người đẹp nghe được", reply: "Chuẩn không cần chỉnh! Pha kiến tạo đi vào lòng người luôn 🍲" },
+            { text: "C. Nhờ ChatGPT giải thích giùm", reply: "Lại đổ thừa cho AI rồi, chọn lại lẹ nha 😆" }
+          ],
+          correctIndex: 1,
+          noteLabel: "Mảnh ghép #1 — Gỡ bỏ tin đồn",
+          noteContent: "Hôm đi ăn lẩu đó may mà có người bạn trong nhóm hỏi đúng câu 'có người yêu chưa' để tui trả lời 'chưa', chứ không chắc tin đồn ở lớp hại tui mang tiếng có bồ tới giờ luôn rồi. Cảm ơn Người đẹp vì đã nghe được, gỡ hiểu lầm và chủ động bật đèn xanh cho tui nha!"
+        },
+        {
+          // Chặng 2: Gõ 5 lần mở khóa hộp thoại
+          badge: "Chặng 2 / 6 • Giao tiếp kiểu AI",
+          emoji: "🤖",
+          title: "Giao tiếp kiểu AI",
+          desc: "Hệ thống phát hiện cuộc trò chuyện đang hơi nhạt nhạt giống ChatGPT. Gõ đủ 5 cái để chuyển sang chế độ người thật nha!",
+          gameType: "tap",
+          targetTaps: 5,
+          noteLabel: "Mảnh ghép #2 — Nhạt mà dính",
+          noteContent: "Hay chọc tụi mình nói chuyện nhạt nhạt như ChatGPT vậy thôi, chứ thật ra nhắn với Người đẹp câu nào tui cũng thấy vui hết trơn á. Nhạt kiểu này mà dính tới giờ mới hay chứ!"
+        },
+        {
+          // Chặng 3: Bấm giữ nút 2 giây sạc đầy Wi-Fi
+          badge: "Chặng 3 / 6 • Trạm phát Wi-Fi độc quyền",
+          emoji: "📶",
+          title: "Trạm phát Wi-Fi độc quyền",
+          desc: "Ngày nào đi học cũng có một trạm phát Wi-Fi bí mật chỉ cấp quyền truy cập cho duy nhất 1 thiết bị. Bấm giữ nút bên dưới để kết nối!",
+          gameType: "hold",
+          noteLabel: "Mảnh ghép #3 — Wi-Fi VIP trên lớp",
+          noteContent: "Bật mí một điểm tinh tế nhẹ: ngày nào đi học tui cũng bật phát mạng sẵn hết, mà trên lớp chỉ có duy nhất máy của Người đẹp là có lưu mật khẩu thôi đó. Không giới hạn TikTok luôn, tha hồ lướt nha!"
+        },
+        {
+          // Chặng 4: Bật công tắc đèn xanh 3 lần
+          badge: "Chặng 4 / 6 • Pha nhá đèn cực nhây",
+          emoji: "💡",
+          title: "Pha nhá đèn cực nhây",
+          desc: "Nhớ hôm tỏ tình không, Người đẹp nhây nhây nhá tín hiệu muốn cháy cả bóng đèn, ép tui phải tự nói ra nhưng tại não tui hơi load chậm nên làm người ta bất bình... Bấm bật lại công tắc đèn 3 lần để chuộc lỗi nào!",
+          gameType: "lightSwitch",
+          targetClicks: 3,
+          noteLabel: "Mảnh ghép #4 — Xin lỗi vì não hơi lag",
+          noteContent: "Công nhận hôm đó Người đẹp nhây thiệt sự, nhá tín hiệu cháy đèn luôn rồi mà cứ bắt tui phải tự mở lời trước. Tại não tui hơi lag nên load chậm một nhịp làm Người đẹp bất bình hehe, may mà cuối cùng cũng chốt đơn thành công!"
+        },
+        {
+          // Chặng 5: Chạm làm vỡ 3 bong bóng im lặng
+          badge: "Chặng 5 / 6 • Nhịp thở 5–10 giây",
+          emoji: "🫧",
+          title: "Nhịp thở 5–10 giây",
+          desc: "Tụi mình có một đặc sản: nói được một hai câu là im re tầm 5–10 giây xong mới nói tiếp. Chạm để khám phá điều đặc biệt trong khoảng lặng đó nhé!",
+          gameType: "bubbles",
+          noteLabel: "Mảnh ghép #5 — Khoảng lặng bình yên",
+          noteContent: "Tui cực kỳ thích cái kiểu tụi mình nói một hai câu rồi im 5–10 giây mới nói tiếp. Ở cạnh Người đẹp không cần phải cố gồng lên để tìm chuyện nói, cứ im lặng thoải mái vậy thôi mà tự nhiên thấy bình yên lắm."
+        },
+        {
+          // Chặng 6: Kéo thanh trượt mức độ ngại ngùng từ 100% xuống 0%
+          badge: "Chặng 6 / 6 • Lời thú nhận cuối cùng",
+          emoji: "🙈",
+          title: "Lời thú nhận cuối cùng",
+          desc: "Có một bí mật tui hay giấu kỹ vì hơi ngại. Người đẹp kéo thanh trượt bên dưới về 0% để mở khóa nha!",
+          gameType: "slider",
+          noteLabel: "Mảnh ghép #6 — Bí mật skinship",
+          noteContent: "Thú thật là tui muốn skinship với Người đẹp cực kỳ nhiều luôn (nắm tay, xoa đầu, khoác vai đủ kiểu...), nhưng tại hay ngại nên toàn đứng hình thôi. Đừng tưởng tui lạnh lùng nha, tại tui ngại đó!"
+        }
+      ],
+      outro: {
+        badge: "Hoàn thành 6 / 6 mảnh ghép 🎉",
+        emoji: "💙",
+        title: "Phiếu Quyền Lợi Dành Riêng Cho Người Đẹp 💙",
+        desc: "Chúc mừng Người đẹp đã mở khóa hết bí mật! Chọn ngay những quyền lợi bên dưới rồi bấm xác nhận để đổi quà nha:",
+        vouchers: [
+          "🤝 Nắm tay không cần lý do",
+          "💆‍♀️ Xoa đầu 5 phút",
+          "📶 Wi-Fi VIP trọn đời trên lớp",
+          "🫂 Một cái ôm bù đắp sự ngại ngùng",
+          "🍲 Đi ăn lẩu / cf bất cứ lúc nào"
+        ],
+        confirmBtnText: "Xác nhận chốt đơn 💌",
+        confirmMessage: "Đã lưu quyền lợi! Người đẹp chụp màn hình gửi cho Long để đổi quà liền nha 😘",
+        restartBtnText: "Nghịch lại từ đầu 🔄"
+      }
+    };
+
+    const app = document.getElementById("app");
+    const progressWrap = document.getElementById("progressWrap");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    let currentStep = -1; // -1: intro, 0..5: 6 chặng, 6: outro
+    let poppedCount = 0;
+
+    // Tạo hiệu ứng bong bóng & trái tim bay lên khi mở khóa thành công
+    function spawnParticles(count = 8) {
+      const icons = ["💙", "✨", "🫧", "🤍", "💫", "🩵"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-particle";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = (15 + Math.random() * 70) + "vw";
+        el.style.top = (50 + Math.random() * 25) + "vh";
+        el.style.animationDelay = (i * 0.08) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2500);
+      }
+    }
+
+    // Cập nhật thanh tiến trình phía trên
+    function updateProgress() {
+      const total = STORY_DATA.steps.length;
+      if (currentStep < 0) {
+        progressWrap.classList.add("hidden");
+        return;
+      }
+      progressWrap.classList.remove("hidden");
+      if (currentStep >= total) {
+        progressFill.style.width = "100%";
+        progressText.textContent = `${total} / ${total}`;
+        return;
+      }
+      const pct = (currentStep / total) * 100;
+      progressFill.style.width = `${pct}%`;
+      progressText.textContent = `${currentStep} / ${total}`;
+    }
+
+    // 1. Render màn hình mở đầu (Intro)
+    function renderIntro() {
+      updateProgress();
+      const d = STORY_DATA.intro;
+      app.innerHTML = `
+        <div class="animate-pop-in bg-white/85 backdrop-blur-md border border-white rounded-3xl p-7 sm:p-8 shadow-xl shadow-blue-900/10 text-center">
+          <span class="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 shadow-xs">
+            ${d.badge}
+          </span>
+          <div class="text-5xl mb-3 inline-block animate-gentle-bounce">${d.emoji}</div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-800 mb-3 leading-snug">
+            ${d.title}
+          </h1>
+          <p class="text-sm sm:text-base text-slate-500 leading-relaxed mb-6">
+            ${d.desc}
+          </p>
+          <button onclick="nextStep()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:scale-95 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all cursor-pointer">
+            ${d.btnText}
+          </button>
+        </div>
+      `;
+    }
+
+    // 8. Render màn hình kết thúc (Outro) kèm Phiếu Quyền Lợi Skinship
+    function renderOutro() {
+      updateProgress();
+      spawnParticles(14);
+      const d = STORY_DATA.outro;
+
+      const vouchersHTML = d.vouchers.map((v, idx) => `
+        <label class="voucher-card flex items-center gap-3 p-3.5 rounded-2xl bg-sky-50/70 hover:bg-blue-50 border-2 border-blue-100 cursor-pointer transition-all select-none">
+          <input type="checkbox" value="${v}" onchange="toggleVoucherStyle(this)" class="w-5 h-5 accent-blue-600 rounded-md cursor-pointer" />
+          <span class="text-sm sm:text-base font-bold text-slate-700 text-left flex-1">${v}</span>
+        </label>
+      `).join("");
+
+      app.innerHTML = `
+        <div class="animate-pop-in bg-white/90 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-blue-900/10 text-center">
+          <span class="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3.5 py-1.5 rounded-full mb-3">
+            ${d.badge}
+          </span>
+          <div class="text-5xl mb-2.5 inline-block animate-gentle-bounce">${d.emoji}</div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-800 mb-2 leading-snug">
+            ${d.title}
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-5">
+            ${d.desc}
+          </p>
+
+          <!-- Danh sách các thẻ voucher có thể tích chọn nhiều món -->
+          <div class="flex flex-col gap-2.5 mb-5">
+            ${vouchersHTML}
+          </div>
+
+          <!-- Thông báo sau khi bấm Xác nhận chốt đơn -->
+          <div id="confirmBox" class="hidden bg-blue-50 border-2 border-blue-300 rounded-2xl p-4 mb-4 text-sm sm:text-base font-bold text-blue-700 leading-relaxed animate-reveal-note">
+            ${d.confirmMessage}
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <button id="confirmBtn" onclick="confirmVouchers()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:scale-95 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all cursor-pointer">
+              ${d.confirmBtnText}
+            </button>
+            <button onclick="restart()" class="w-full py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-600 font-bold text-sm transition-all cursor-pointer">
+              ${d.restartBtnText}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Đổi viền thẻ voucher khi Người đẹp tích chọn
+    function toggleVoucherStyle(checkbox) {
+      const card = checkbox.closest(".voucher-card");
+      if (checkbox.checked) {
+        card.classList.remove("border-blue-100", "bg-sky-50/70");
+        card.classList.add("border-blue-500", "bg-blue-50", "shadow-sm");
+      } else {
+        card.classList.add("border-blue-100", "bg-sky-50/70");
+        card.classList.remove("border-blue-500", "bg-blue-50", "shadow-sm");
+      }
+    }
+
+    // Xử lý nút xác nhận chốt đơn quyền lợi
+    function confirmVouchers() {
+      const checked = document.querySelectorAll(".voucher-card input:checked");
+      const confirmBox = document.getElementById("confirmBox");
+      const confirmBtn = document.getElementById("confirmBtn");
+
+      if (checked.length === 0) {
+        // Nhắc nhẹ nếu chưa tích chọn thẻ nào
+        confirmBox.classList.remove("hidden");
+        confirmBox.textContent = "Người đẹp tích chọn ít nhất 1 quyền lợi ở trên đã nha 🥺✨";
+        return;
+      }
+
+      confirmBox.classList.remove("hidden");
+      confirmBox.textContent = STORY_DATA.outro.confirmMessage;
+      confirmBtn.textContent = "Đã chốt đơn thành công ✅";
+      spawnParticles(12);
+    }
+
+    // Mở khóa lời nhắn của chặng hiện tại
+    function unlockNote(stepIndex) {
+      const noteBox = document.getElementById("noteBox");
+      const nextBtn = document.getElementById("nextBtn");
+      const gameArea = document.getElementById("gameArea");
+
+      if (noteBox && noteBox.classList.contains("hidden")) {
+        noteBox.classList.remove("hidden");
+        noteBox.classList.add("animate-reveal-note");
+        if (gameArea) gameArea.classList.add("hidden");
+        if (nextBtn) nextBtn.classList.remove("hidden");
+
+        const total = STORY_DATA.steps.length;
+        progressFill.style.width = `${((stepIndex + 1) / total) * 100}%`;
+        progressText.textContent = `${stepIndex + 1} / ${total}`;
+        spawnParticles(7);
+      }
+    }
+
+    // Render từng chặng trong 6 chặng mini-game
+    function renderStep(index) {
+      updateProgress();
+      const s = STORY_DATA.steps[index];
+      let gameHTML = "";
+
+      if (s.gameType === "quiz") {
+        // Chặng 1: Trắc nghiệm vui
+        const opts = s.options.map((o, idx) => `
+          <button onclick="handleQuiz(${index}, ${idx})" class="w-full text-left p-3.5 rounded-2xl bg-slate-100/90 hover:bg-blue-50 border-2 border-transparent hover:border-blue-300 text-slate-700 font-semibold text-sm sm:text-base transition-all active:scale-98 cursor-pointer">
+            ${o.text}
+          </button>
+        `).join("");
+        gameHTML = `
+          <div id="gameArea" class="mb-3">
+            <div class="flex flex-col gap-2.5 mb-3">${opts}</div>
+            <div id="quizFeedback" class="text-sm font-bold text-blue-600 min-h-[24px]"></div>
+          </div>
+        `;
+      } else if (s.gameType === "tap") {
+        // Chặng 2: Gõ 5 lần mở khóa hộp thoại
+        gameHTML = `
+          <div id="gameArea" class="bg-blue-50/80 rounded-2xl p-5 mb-5 border border-blue-100">
+            <button id="tapBtn" class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white text-3xl shadow-lg shadow-blue-500/30 active:scale-90 transition-transform cursor-pointer mb-2.5 inline-flex items-center justify-center">
+              🤖
+            </button>
+            <div id="tapHint" class="text-sm font-bold text-blue-600">
+              Còn ${s.targetTaps} lần gõ nữa để tắt chế độ AI...
+            </div>
+          </div>
+        `;
+      } else if (s.gameType === "hold") {
+        // Chặng 3: Bấm giữ 2 giây sạc đầy Wi-Fi 100%
+        gameHTML = `
+          <div id="gameArea" class="mb-5">
+            <button id="holdBtn" class="relative w-full py-4 px-5 rounded-2xl bg-slate-200 text-slate-800 font-bold text-base overflow-hidden select-none cursor-pointer shadow-inner">
+              <div id="holdProgress" class="absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-sky-400 to-blue-600 transition-all duration-75"></div>
+              <span id="holdText" class="relative z-10 transition-colors">Bấm giữ để kết nối Wi-Fi (0%) 📶</span>
+            </button>
+          </div>
+        `;
+      } else if (s.gameType === "lightSwitch") {
+        // Chặng 4: Bật công tắc đèn xanh 3 lần
+        gameHTML = `
+          <div id="gameArea" class="bg-slate-100/90 rounded-2xl p-5 mb-5 border border-slate-200 transition-all duration-300" id="lightBox">
+            <button id="lightBtn" class="w-20 h-20 rounded-full bg-slate-300 text-slate-600 text-3xl shadow-md active:scale-90 transition-all duration-300 cursor-pointer mb-2.5 inline-flex items-center justify-center">
+              💡
+            </button>
+            <div id="lightHint" class="text-sm font-bold text-slate-600">
+              Đèn đang tắt... Bấm bật 3 lần nha (0 / 3)
+            </div>
+          </div>
+        `;
+      } else if (s.gameType === "bubbles") {
+        // Chặng 5: Chạm làm vỡ 3 bong bóng im lặng
+        gameHTML = `
+          <div id="gameArea" class="flex justify-center gap-4 mb-6 py-2">
+            <button onclick="popBubble(this, ${index})" class="w-16 h-16 rounded-full bg-blue-50 border-2 border-blue-300 text-2xl flex items-center justify-center shadow-sm hover:scale-105 active:scale-90 transition-all cursor-pointer">🫧</button>
+            <button onclick="popBubble(this, ${index})" class="w-16 h-16 rounded-full bg-blue-50 border-2 border-blue-300 text-2xl flex items-center justify-center shadow-sm hover:scale-105 active:scale-90 transition-all cursor-pointer">🫧</button>
+            <button onclick="popBubble(this, ${index})" class="w-16 h-16 rounded-full bg-blue-50 border-2 border-blue-300 text-2xl flex items-center justify-center shadow-sm hover:scale-105 active:scale-90 transition-all cursor-pointer">🫧</button>
+          </div>
+        `;
+      } else if (s.gameType === "slider") {
+        // Chặng 6: Kéo thanh trượt Mức độ ngại ngùng từ 100% xuống 0%
+        gameHTML = `
+          <div id="gameArea" class="bg-blue-50/80 rounded-2xl p-5 mb-5 border border-blue-100">
+            <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-blue-700 mb-3">
+              <span>Mức độ ngại ngùng:</span>
+              <span id="shyValue" class="bg-white px-2.5 py-0.5 rounded-full text-blue-600 shadow-xs">100% 🙈</span>
+            </div>
+            <input id="shySlider" type="range" min="0" max="100" value="100" class="shy-slider mb-2" />
+            <div class="flex justify-between text-[11px] font-semibold text-slate-400">
+              <span>0% (Mở khóa bí mật)</span>
+              <span>100% (Siêu ngại)</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const isLast = index === STORY_DATA.steps.length - 1;
+
+      app.innerHTML = `
+        <div class="animate-pop-in bg-white/90 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-blue-900/10 text-center">
+          <span class="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3.5 py-1.5 rounded-full mb-3.5">
+            ${s.badge}
+          </span>
+          <div class="text-5xl mb-3 inline-block animate-gentle-bounce">${s.emoji}</div>
+          <h2 class="text-xl font-bold text-slate-800 mb-2.5 leading-snug">
+            ${s.title}
+          </h2>
+          <p class="text-sm sm:text-base text-slate-500 leading-relaxed mb-5">
+            ${s.desc}
+          </p>
+
+          ${gameHTML}
+
+          <!-- Hộp lời nhắn nhủ mở khóa sau khi vượt qua mini-game -->
+          <div id="noteBox" class="hidden bg-sky-50/80 border-2 border-dashed border-blue-300 rounded-2xl p-4 sm:p-5 mb-5 text-left">
+            <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+              <span>💌</span> ${s.noteLabel}
+            </div>
+            <div class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed whitespace-pre-line">${s.noteContent}</div>
+          </div>
+
+          <button id="nextBtn" onclick="nextStep()" class="hidden w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:scale-95 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all cursor-pointer">
+            ${isLast ? "Nhận Phiếu Quyền Lợi 🎁" : "Mở tiếp mảnh ghép sau ➡️"}
+          </button>
+        </div>
+      `;
+
+      // Gắn sự kiện tương tác cho Chặng 2 (Gõ 5 lần)
+      if (s.gameType === "tap") {
+        let count = 0;
+        const tapBtn = document.getElementById("tapBtn");
+        const tapHint = document.getElementById("tapHint");
+        tapBtn.addEventListener("click", () => {
+          count++;
+          const left = s.targetTaps - count;
+          if (left > 0) {
+            tapHint.textContent = `Còn ${left} lần gõ nữa để tắt chế độ AI...`;
+          } else {
+            tapBtn.textContent = "🥰";
+            unlockNote(index);
+          }
+        });
+      }
+
+      // Gắn sự kiện tương tác cho Chặng 3 (Bấm giữ nút 2 giây trên cả chuột và cảm ứng)
+      if (s.gameType === "hold") {
+        const holdBtn = document.getElementById("holdBtn");
+        const holdProgress = document.getElementById("holdProgress");
+        const holdText = document.getElementById("holdText");
+        let holdTimer = null;
+        let pct = 0;
+
+        const startHold = (e) => {
+          if (e.cancelable) e.preventDefault();
+          if (holdTimer) return;
+          holdTimer = setInterval(() => {
+            pct += 3; // Khoảng 2 giây (34 nhịp * 60ms) đạt 100%
+            const displayPct = Math.min(pct, 100);
+            holdProgress.style.width = `${displayPct}%`;
+            holdText.textContent = `Đang sạc tín hiệu Wi-Fi... (${displayPct}%) 📶`;
+            if (displayPct >= 52) holdText.classList.add("text-white");
+            if (displayPct >= 100) {
+              clearInterval(holdTimer);
+              holdTimer = null;
+              unlockNote(index);
+            }
+          }, 60);
+        };
+
+        const endHold = () => {
+          if (pct < 100 && holdTimer) {
+            clearInterval(holdTimer);
+            holdTimer = null;
+            pct = 0;
+            holdProgress.style.width = "0%";
+            holdText.textContent = "Giữ chặt đủ 2 giây nha Người đẹp 📶";
+            holdText.classList.remove("text-white");
+          }
+        };
+
+        holdBtn.addEventListener("mousedown", startHold);
+        holdBtn.addEventListener("touchstart", startHold, { passive: false });
+        window.addEventListener("mouseup", endHold);
+        window.addEventListener("touchend", endHold);
+      }
+
+      // Gắn sự kiện tương tác cho Chặng 4 (Bật công tắc đèn 3 lần cho sáng rực)
+      if (s.gameType === "lightSwitch") {
+        let clicks = 0;
+        const lightBtn = document.getElementById("lightBtn");
+        const lightHint = document.getElementById("lightHint");
+        const gameArea = document.getElementById("gameArea");
+
+        lightBtn.addEventListener("click", () => {
+          clicks++;
+          if (clicks === 1) {
+            lightBtn.className = "w-20 h-20 rounded-full bg-amber-200 text-amber-700 text-3xl shadow-md shadow-amber-200/50 active:scale-90 transition-all duration-300 cursor-pointer mb-2.5 inline-flex items-center justify-center";
+            lightHint.textContent = "Đèn hơi le lói rồi... Bấm thêm 2 lần nữa (1 / 3)";
+          } else if (clicks === 2) {
+            lightBtn.className = "w-20 h-20 rounded-full bg-emerald-300 text-emerald-900 text-3xl shadow-lg shadow-emerald-300/60 active:scale-90 transition-all duration-300 cursor-pointer mb-2.5 inline-flex items-center justify-center";
+            lightHint.textContent = "Sắp sáng rực rồi! Thêm 1 lần nữa thôi (2 / 3)";
+          } else if (clicks >= 3) {
+            lightBtn.className = "w-20 h-20 rounded-full bg-emerald-400 text-white text-3xl shadow-xl shadow-emerald-400/80 ring-4 ring-emerald-200 scale-110 transition-all duration-300 cursor-pointer mb-2.5 inline-flex items-center justify-center";
+            gameArea.classList.add("bg-emerald-50", "border-emerald-200");
+            lightHint.textContent = "Đèn xanh sáng rực rỡ luôn rồi! 💚 (3 / 3)";
+            setTimeout(() => unlockNote(index), 450);
+          }
+        });
+      }
+
+      // Gắn sự kiện tương tác cho Chặng 6 (Kéo thanh trượt từ 100% xuống 0%)
+      if (s.gameType === "slider") {
+        const shySlider = document.getElementById("shySlider");
+        const shyValue = document.getElementById("shyValue");
+
+        const handleSlide = () => {
+          const val = parseInt(shySlider.value, 10);
+          if (val > 50) {
+            shyValue.textContent = `${val}% 🙈`;
+          } else if (val > 0) {
+            shyValue.textContent = `${val}% 😳`;
+          } else {
+            shyValue.textContent = `0% 🥰`;
+            shySlider.disabled = true;
+            setTimeout(() => unlockNote(index), 250);
+          }
+        };
+
+        shySlider.addEventListener("input", handleSlide);
+        shySlider.addEventListener("change", handleSlide);
+      }
+    }
+
+    // Xử lý Chặng 1 (Trắc nghiệm vui)
+    function handleQuiz(stepIndex, choiceIndex) {
+      const s = STORY_DATA.steps[stepIndex];
+      const feedback = document.getElementById("quizFeedback");
+      feedback.textContent = s.options[choiceIndex].reply;
+      if (choiceIndex === s.correctIndex) {
+        setTimeout(() => unlockNote(stepIndex), 750);
+      }
+    }
+
+    // Xử lý Chặng 5 (Chạm làm vỡ 3 bong bóng)
+    function popBubble(el, stepIndex) {
+      if (el.dataset.popped === "true") return;
+      el.dataset.popped = "true";
+      el.style.transform = "scale(0)";
+      el.style.opacity = "0";
+      el.style.pointerEvents = "none";
+      poppedCount++;
+      if (poppedCount >= 3) {
+        poppedCount = 0;
+        setTimeout(() => unlockNote(stepIndex), 250);
+      }
+    }
+
+    // Chuyển sang bước tiếp theo
+    function nextStep() {
+      currentStep++;
+      if (currentStep < STORY_DATA.steps.length) {
+        renderStep(currentStep);
+      } else {
+        renderOutro();
+      }
+    }
+
+    // Nghịch lại từ đầu
+    function restart() {
+      currentStep = -1;
+      poppedCount = 0;
+      renderIntro();
+    }
+
+    // Khởi chạy ứng dụng khi tải trang xong
+    window.addEventListener("DOMContentLoaded", renderIntro);
+  </script>
+</body>
+</html>
