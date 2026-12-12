@@ -3,654 +3,864 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hộp Kỷ Niệm Bí Mật - Tui & Người đẹp ✨</title>
+  <title>Kỷ niệm 1 tháng — Long &amp; Người đẹp</title>
+
+  <!-- Nạp đầy đủ bộ font tiếng Việt: Be Vietnam Pro, Playfair Display, Patrick Hand, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap&subset=vietnamese"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Be Vietnam Pro"', 'Georgia', 'serif'],
+            hand: ['"Patrick Hand"', '"Be Vietnam Pro"', 'cursive'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            cream: {
+              bg: '#FBF7F2',
+              card: '#FFFDF9',
+              sand: '#F3ECE2',
+            },
+            ink: {
+              main: '#2A211D',
+              sub: '#6E5D53',
+              muted: '#96867B',
+            },
+            terracotta: {
+              DEFAULT: '#C86D51',
+              dark: '#A85339',
+              light: '#FBECE7',
+            },
+            burgundy: {
+              DEFAULT: '#8E443D',
+              soft: '#F6E8E7',
+            },
+            sage: {
+              DEFAULT: '#5F7161',
+              soft: '#EBF1EC',
+            },
+            brass: {
+              DEFAULT: '#C48B3F',
+              soft: '#FBF2E2',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    /* Thiết lập font chữ Quicksand thân thiện và tối ưu cảm ứng */
-    * {
-      font-family: 'Quicksand', sans-serif;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --cream-bg: #FBF7F2;
+      --cream-card: #FFFDF9;
+      --cream-sand: #F3ECE2;
+      --ink-main: #2A211D;
+      --ink-sub: #6E5D53;
+      --terracotta: #C86D51;
+      --burgundy: #8E443D;
+      --sage: #5F7161;
+      --brass: #C48B3F;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #dbeafe 100%);
-      min-height: 100vh;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(200, 109, 81, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 24%, rgba(196, 139, 63, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 50% 82%, rgba(95, 113, 97, 0.07) 0%, transparent 45%),
+        radial-gradient(rgba(142, 68, 61, 0.04) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      color: var(--ink-main);
       overflow-x: hidden;
     }
 
-    /* Hiệu ứng bong bóng nền trôi nhẹ nhàng */
-    @keyframes floatSlow {
-      0% { transform: translateY(0) scale(1); }
-      100% { transform: translateY(-28px) scale(1.08); }
-    }
-    .bg-bubble {
-      animation: floatSlow 9s infinite ease-in-out alternate;
+    input,
+    button,
+    textarea,
+    select {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
 
-    /* Hiệu ứng xuất hiện thẻ nội dung */
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-pop-in {
-      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Hiệu ứng nhún nhẹ cho biểu tượng chính */
-    @keyframes gentleBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-    .animate-gentle-bounce {
-      animation: gentleBounce 2.2s infinite ease-in-out;
-    }
-
-    /* Hiệu ứng mở khóa hộp lời nhắn */
-    @keyframes revealNote {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-reveal-note {
-      animation: revealNote 0.5s ease forwards;
-    }
-
-    /* Hiệu ứng tim và bong bóng bay lên khi mở khóa */
-    @keyframes flyUp {
-      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-240px) scale(1.35) rotate(15deg); opacity: 0; }
-    }
-    .floating-particle {
-      position: fixed;
-      font-size: 1.5rem;
+    /* Chế độ tập trung khi nghe Voice tỏ tình */
+    body.voice-focus-active .focus-dimmable {
+      opacity: 0.14;
+      filter: blur(1.5px);
       pointer-events: none;
-      z-index: 50;
-      animation: flyUp 2.4s ease-out forwards;
+      transition: opacity 0.45s ease, filter 0.45s ease;
     }
 
-    /* Tùy chỉnh thanh trượt (range slider) cho chặng 6 */
-    input[type="range"].shy-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
+    body.voice-focus-active #voiceSection {
+      position: relative;
+      z-index: 45;
+      transform: scale(1.01);
+      box-shadow: 0 24px 60px rgba(42, 33, 29, 0.24), 0 0 0 2px rgba(200, 109, 81, 0.45);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .focus-dimmable {
+      transition: opacity 0.45s ease, filter 0.45s ease;
+    }
+
+    /* Hiệu ứng hiện dần khi cuộn */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nhịp đập trái tim / phong bì màn hình khóa */
+    @keyframes heartPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(200, 109, 81, 0.45), 0 14px 32px rgba(142, 68, 61, 0.35);
+      }
+      50% {
+        transform: scale(1.07);
+        box-shadow: 0 0 0 18px rgba(200, 109, 81, 0), 0 18px 40px rgba(196, 139, 63, 0.35);
+      }
+    }
+
+    .pulse-seal {
+      animation: heartPulse 2.4s infinite ease-in-out;
+    }
+
+    /* Hiệu ứng rung nhẹ khi sai mật khẩu */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake-x {
+      animation: gentleShake 0.38s ease;
+    }
+
+    /* Hạt sao rơi, đom đóm sáng và tim bay nhẹ ở phần Đếm ngày */
+    .ambient-particle {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    @keyframes starFall {
+      0% {
+        transform: translate3d(0, -14px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translate3d(-28px, 310px, 0) rotate(140deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fireflyDrift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(0.85);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translate3d(14px, -18px, 0) scale(1.25);
+        opacity: 0.95;
+      }
+    }
+
+    @keyframes heartFloatUp {
+      0% {
+        transform: translate3d(0, 12px, 0) scale(0.75);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(12px, -250px, 0) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Sóng âm Voice tỏ tình */
+    .eq-bar {
+      width: 5px;
       height: 12px;
       border-radius: 999px;
-      background: #dbeafe;
-      outline: none;
+      transition: height 0.14s ease, background-color 0.25s ease;
+    }
+
+    /* Thẻ lật 3D (6 thẻ ấn tượng lúc mới yêu) */
+    .flip-card {
+      perspective: 1100px;
       cursor: pointer;
     }
-    input[type="range"].shy-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-      border: 3px solid #ffffff;
-      cursor: pointer;
-      transition: transform 0.15s ease;
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 174px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    input[type="range"].shy-slider::-webkit-slider-thumb:active {
-      transform: scale(1.15);
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
     }
-    input[type="range"].shy-slider::-moz-range-thumb {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-      border: 3px solid #ffffff;
-      cursor: pointer;
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+    }
+
+    .flip-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Hiệu ứng bay vào ví khi nhận voucher */
+    @keyframes voucherPop {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      60% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .voucher-claimed-anim {
+      animation: voucherPop 0.42s ease;
+    }
+
+    /* Hiệu ứng quẻ điều ước */
+    @keyframes fortuneReveal {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .fortune-pop {
+      animation: fortuneReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tim chúc mừng khi bấm Đồng ý */
+    @keyframes burstHeart {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: burstHeart 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
-<body class="text-slate-800 flex items-center justify-center p-4 sm:p-6 relative">
 
-  <!-- Các vòng tròn nền trang trí dịu mắt -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="bg-bubble absolute -top-12 -left-12 w-56 h-56 rounded-full bg-blue-300/25 blur-sm"></div>
-    <div class="bg-bubble absolute bottom-10 -right-10 w-44 h-44 rounded-full bg-sky-300/25 blur-sm" style="animation-delay: 2s;"></div>
-    <div class="bg-bubble absolute top-1/2 left-6 w-28 h-28 rounded-full bg-indigo-200/30 blur-sm" style="animation-delay: 4s;"></div>
+<body class="antialiased selection:bg-terracotta/20 selection:text-ink-main">
+
+  <!-- =====================================================================
+       THANH TIẾN TRÌNH CUỘN Ở TRÊN CÙNG
+       ===================================================================== -->
+  <div class="fixed top-0 inset-x-0 z-40 h-1.5 bg-cream-sand/90 backdrop-blur-xs">
+    <div
+      id="scrollProgressBar"
+      class="h-full w-0 bg-gradient-to-r from-terracotta via-brass to-burgundy transition-[width] duration-100 rounded-r-full"
+    ></div>
   </div>
 
-  <!-- Khung chứa ứng dụng chính -->
-  <main class="relative z-10 w-full max-w-md mx-auto">
-    <!-- Thanh tiến trình 6 chặng -->
-    <div id="progressWrap" class="hidden mb-4 bg-white/75 backdrop-blur-md px-4 py-3 rounded-2xl shadow-sm border border-white/80 flex items-center justify-between gap-3">
-      <div class="flex-1 h-2.5 bg-blue-100 rounded-full overflow-hidden">
-        <div id="progressFill" class="h-full w-0 bg-gradient-to-r from-sky-400 to-blue-600 rounded-full transition-all duration-500 ease-out"></div>
-      </div>
-      <span id="progressText" class="text-xs sm:text-sm font-bold text-blue-600 whitespace-nowrap">0 / 6</span>
+  <!-- =====================================================================
+       NÚT NHẠC NỀN KHÔNG LỜI NỔI GÓC DƯỚI PHẢI (piano.mp3 + Web Audio dự phòng)
+       ===================================================================== -->
+  <div id="floatingBgmWidget" class="focus-dimmable fixed bottom-4 right-4 z-30 hidden">
+    <button
+      type="button"
+      id="bgmToggleBtn"
+      aria-label="Bật hoặc tắt nhạc nền"
+      class="flex items-center gap-2.5 bg-cream-card/95 backdrop-blur-md border border-brass/50 shadow-[0_10px_28px_rgba(42,33,29,0.14)] px-3.5 py-2.5 rounded-full text-xs font-semibold text-ink-main hover:border-terracotta active:scale-95 transition cursor-pointer"
+    >
+      <span id="bgmDot" class="w-2.5 h-2.5 rounded-full bg-sage animate-pulse"></span>
+      <span id="bgmLabel">Nhạc nền: Đang phát</span>
+      <span id="bgmSourceTag" class="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-cream-sand text-ink-sub">piano.mp3</span>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       PHẦN 1: MÀN HÌNH KHÓA (NỀN TỐI, TIM / PHONG BÌ NHẤP NHÁY, MẬT KHẨU 2411)
+       ===================================================================== -->
+  <div
+    id="lockScreen"
+    class="fixed inset-0 z-50 bg-[#14100E] text-[#FFFDF9] flex items-center justify-center px-5 py-8 overflow-y-auto"
+  >
+    <!-- Ánh sáng nền ấm nhẹ -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-terracotta/20 blur-3xl"></div>
+      <div class="absolute bottom-10 right-6 w-60 h-60 rounded-full bg-brass/15 blur-3xl"></div>
     </div>
 
-    <!-- Vùng hiển thị động cho từng màn chơi -->
-    <div id="app"></div>
+    <div class="relative z-10 w-full max-w-sm bg-[#1F1815]/95 border border-brass/30 rounded-[28px] p-6 sm:p-7 text-center shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
+      <!-- Phong bì & trái tim nhấp nháy -->
+      <div class="flex flex-col items-center mb-5">
+        <div class="pulse-seal w-20 h-20 rounded-full bg-gradient-to-br from-terracotta via-burgundy to-[#5A2622] border border-brass/50 flex items-center justify-center text-3xl select-none">
+          💌
+        </div>
+        <span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase bg-brass/15 text-[#F3C88B] border border-brass/30">
+          <span>💗</span> 24 • 11 • 2026
+        </span>
+      </div>
+
+      <p class="font-hand text-xl text-[#F5C7B8] mb-1">Gửi Người đẹp của Long</p>
+      <h1 class="font-serif text-2xl sm:text-[26px] font-bold text-[#FFFDF9] leading-snug">
+        Kỷ niệm 1 tháng tụi mình
+      </h1>
+      <p class="text-xs sm:text-sm text-[#D7C7BC] mt-2 leading-relaxed">
+        Nhập mật mã ngày quen nhau (<span class="font-mono text-[#F3C88B] font-semibold">2411</span>) để mở khóa hành trình và bật âm thanh.
+      </p>
+
+      <!-- Ô nhập mật khẩu -->
+      <form id="unlockForm" class="mt-5 space-y-3">
+        <div>
+          <label for="passcodeInput" class="sr-only">Mật khẩu mở khóa</label>
+          <input
+            type="password"
+            id="passcodeInput"
+            inputmode="numeric"
+            maxlength="12"
+            placeholder="Nhập mật khẩu (2411)"
+            autocomplete="off"
+            class="w-full text-center font-mono text-lg tracking-[0.28em] bg-[#14100E] text-[#FFFDF9] placeholder:text-[#8E7D72] placeholder:tracking-normal placeholder:text-sm border border-brass/40 focus:border-terracotta rounded-2xl px-4 py-3 focus:outline-none transition"
+          />
+        </div>
+
+        <button
+          type="submit"
+          id="unlockSubmitBtn"
+          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-terracotta to-burgundy hover:from-terracotta-dark hover:to-burgundy text-[#FFFDF9] font-semibold text-sm sm:text-base shadow-lg shadow-terracotta/30 active:scale-[0.98] transition cursor-pointer"
+        >
+          Chạm để mở khóa 💗
+        </button>
+      </form>
+
+      <!-- Nút gợi ý / điền nhanh 2411 -->
+      <div class="mt-3.5 flex items-center justify-center gap-2 text-xs text-[#B8A69B]">
+        <span>Quên mã hả?</span>
+        <button
+          type="button"
+          id="fillHintCodeBtn"
+          class="font-mono underline decoration-brass/70 text-[#F3C88B] hover:text-white transition cursor-pointer"
+        >
+          Điền 2411
+        </button>
+      </div>
+
+      <p id="lockErrorMsg" class="hidden mt-3 text-xs font-medium text-[#F69D8B]"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TRANG CHÍNH SAU KHI MỞ KHÓA
+       ===================================================================== -->
+  <main id="mainExperience" class="max-w-xl mx-auto px-4 pt-8 pb-20 space-y-8">
+
+    <!-- -------------------------------------------------------------------
+         PHẦN 2: ĐẾM NGÀY (CHẠY TỪ 0 ĐẾN NGÀY HIỆN TẠI + SAO RƠI, ĐOM ĐÓM, TIM BAY)
+         ------------------------------------------------------------------- -->
+    <section
+      id="counterSection"
+      class="focus-dimmable relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#231917] via-[#2F211E] to-[#1C1412] text-[#FFFDF9] border border-brass/35 p-6 sm:p-7 shadow-[0_18px_46px_rgba(42,33,29,0.16)]"
+    >
+      <!-- Lớp hạt sao rơi, đom đóm sáng và tim bay nhẹ -->
+      <div id="ambientParticlesLayer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+
+      <div class="relative z-10 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sage/25 border border-sage/50 text-[#CFE0D0] text-xs font-medium mb-3">
+          <span class="w-2 h-2 rounded-full bg-[#9EC2A2]"></span>
+          <span>Mốc khởi đầu: 24/11/2026 • 19:00</span>
+        </div>
+
+        <p class="font-hand text-xl sm:text-2xl text-[#F5C7B8]">
+          Long &amp; Người đẹp (Hậu)
+        </p>
+
+        <!-- Số ngày chạy từ 0 đến số ngày bên nhau -->
+        <div class="my-3 flex flex-col items-center">
+          <div class="flex items-baseline justify-center gap-2">
+            <span
+              id="dayCounterNumber"
+              class="font-serif italic font-bold text-6xl sm:text-7xl text-[#FFFDF9] tabular-nums leading-none drop-shadow-sm"
+            >
+              0
+            </span>
+            <span class="font-serif text-2xl sm:text-3xl text-[#F2B5A4]">ngày</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#E5D5CA] mt-2">
+            Hành trình <span class="font-semibold text-[#F6C88B]">1 tháng (30 ngày)</span> đầu tiên bên nhau
+          </p>
+        </div>
+
+        <!-- Đồng hồ đếm chi tiết Giờ : Phút : Giây -->
+        <div class="grid grid-cols-4 gap-2 mt-5 pt-4 border-t border-brass/20">
+          <div class="bg-[#18110F]/75 border border-brass/20 rounded-2xl py-2.5 px-1">
+            <div id="liveDays" class="font-mono text-base sm:text-lg font-semibold text-[#F6C88B] tabular-nums">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#C7B5A9] mt-0.5">Ngày</div>
+          </div>
+          <div class="bg-[#18110F]/75 border border-brass/20 rounded-2xl py-2.5 px-1">
+            <div id="liveHours" class="font-mono text-base sm:text-lg font-semibold text-[#F5B29E] tabular-nums">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#C7B5A9] mt-0.5">Giờ</div>
+          </div>
+          <div class="bg-[#18110F]/75 border border-brass/20 rounded-2xl py-2.5 px-1">
+            <div id="liveMinutes" class="font-mono text-base sm:text-lg font-semibold text-[#CFE0D0] tabular-nums">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#C7B5A9] mt-0.5">Phút</div>
+          </div>
+          <div class="bg-[#18110F]/75 border border-brass/20 rounded-2xl py-2.5 px-1">
+            <div id="liveSeconds" class="font-mono text-base sm:text-lg font-semibold text-[#FFFDF9] tabular-nums">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#C7B5A9] mt-0.5">Giây</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         PHẦN 3: TIMELINE 30 NGÀY + POLAROID (4 CỘT MỐC HIỆN LẦN LƯỢT KHI CUỘN)
+         ------------------------------------------------------------------- -->
+    <section id="timelineSection" class="focus-dimmable space-y-4">
+      <div class="flex items-end justify-between px-1">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-sage font-semibold bg-sage-soft px-2.5 py-1 rounded-full">
+            Timeline 30 ngày
+          </span>
+          <h2 class="font-serif text-2xl sm:text-[26px] font-bold text-ink-main mt-2">
+            Những khung hình Polaroid
+          </h2>
+        </div>
+        <span class="font-hand text-lg text-burgundy">4 dấu mốc đáng nhớ</span>
+      </div>
+
+      <div id="polaroidTimelineList" class="space-y-5"></div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         PHẦN 4: VOICE TỎ TÌNH + CHẾ ĐỘ TẬP TRUNG
+         ------------------------------------------------------------------- -->
+    <section
+      id="voiceSection"
+      class="reveal-card bg-cream-card border border-terracotta/30 rounded-[28px] p-6 sm:p-7 shadow-[0_14px_38px_rgba(42,33,29,0.08)]"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="inline-block font-mono text-[11px] uppercase tracking-widest text-burgundy font-semibold bg-burgundy-soft px-2.5 py-1 rounded-full">
+            Voice tỏ tình • Tụi mình.m4a
+          </span>
+          <h2 class="font-serif text-2xl font-bold text-ink-main mt-2">
+            Lời thật lòng hôm đó
+          </h2>
+        </div>
+
+        <!-- Nút bật/tắt Chế độ tập trung -->
+        <button
+          type="button"
+          id="focusModeBtn"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full border border-brass/50 bg-brass-soft text-ink-main hover:bg-brass/25 active:scale-95 transition cursor-pointer"
+        >
+          <span id="focusModeIcon">🎯</span>
+          <span id="focusModeText">Chế độ tập trung</span>
+        </button>
+      </div>
+
+      <!-- Ghi chú cảm xúc lúc tỏ tình -->
+      <blockquote class="rounded-2xl bg-cream-sand/90 border-l-4 border-terracotta p-4 mb-5">
+        <p class="font-serif italic text-base sm:text-lg text-ink-main leading-relaxed">
+          “Hôm đó hong nói được gì ngọt ngào cả chỉ biết nói hết cảm xúc vì sợ mất em.”
+        </p>
+      </blockquote>
+
+      <!-- Trình phát Voice lớn + Sóng âm nhảy theo -->
+      <div class="rounded-2xl bg-gradient-to-br from-[#261B18] to-[#3A2622] text-[#FFFDF9] p-5 border border-brass/30">
+        <div class="flex items-center gap-4">
+          <button
+            type="button"
+            id="voicePlayBtn"
+            aria-label="Phát hoặc tạm dừng voice tỏ tình"
+            class="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-gradient-to-br from-terracotta to-burgundy hover:from-terracotta-dark hover:to-burgundy text-[#FFFDF9] flex items-center justify-center text-2xl shadow-lg shadow-terracotta/40 shrink-0 active:scale-95 transition cursor-pointer"
+          >
+            <span id="voicePlayIcon">▶</span>
+          </button>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span id="voiceStatusText" class="text-xs sm:text-sm font-semibold text-[#F6C88B]">
+                Sẵn sàng phát voice
+              </span>
+              <span id="voiceTimeLabel" class="font-mono text-xs text-[#D8C7BC] tabular-nums">
+                00:00 / 00:45
+              </span>
+            </div>
+
+            <!-- Thanh tiến trình voice -->
+            <div
+              id="voiceProgressTrack"
+              class="mt-2.5 h-2 w-full rounded-full bg-white/15 overflow-hidden cursor-pointer"
+            >
+              <div
+                id="voiceProgressFill"
+                class="h-full w-0 bg-gradient-to-r from-[#F5B29E] via-[#F6C88B] to-terracotta rounded-full transition-[width] duration-150"
+              ></div>
+            </div>
+
+            <!-- Sóng âm nhảy theo -->
+            <div
+              id="waveformBars"
+              class="mt-3.5 h-10 flex items-center justify-between gap-1 px-1"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Thông báo nhẹ nếu đang chạy bản preview trước khi upload file thực tế -->
+        <p id="voiceAudioNote" class="mt-3.5 text-[11px] text-[#CEBEB3] leading-relaxed">
+          Đang liên kết file <span class="font-mono text-[#F3C88B]">Tụi mình.m4a</span>. Nếu chưa tải file lên thư mục, trình duyệt sẽ phát giai điệu dự phòng êm tai để bạn xem trước.
+        </p>
+      </div>
+
+      <!-- Thẻ audio ẩn dùng file thực tế khi đưa lên GitHub Pages -->
+      <audio id="confessionAudioEl" preload="metadata">
+        <source src="T%E1%BB%A5i%20m%C3%ACnh.m4a" type="audio/mp4" />
+        <source src="Tụi mình.m4a" type="audio/mp4" />
+      </audio>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         PHẦN 5: 6 THẺ LẬT ẤN TƯỢNG LÚC MỚI YÊU
+         ------------------------------------------------------------------- -->
+    <section id="flipCardsSection" class="focus-dimmable reveal-card space-y-4">
+      <div class="px-1">
+        <span class="inline-block font-mono text-[11px] uppercase tracking-widest text-terracotta font-semibold bg-terracotta-light px-2.5 py-1 rounded-full">
+          6 thẻ lật kỷ niệm
+        </span>
+        <h2 class="font-serif text-2xl sm:text-[26px] font-bold text-ink-main mt-2">
+          Những ấn tượng lúc mới yêu
+        </h2>
+        <p class="text-xs sm:text-sm text-ink-sub mt-1">
+          Chạm vào từng thẻ để xem điều Long để ý ở Hậu.
+        </p>
+      </div>
+
+      <div id="impressionCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         PHẦN 6: VÍ VOUCHER HẸN HÒ (3 VÉ + LƯU TRẠNG THÁI BẰNG LOCALSTORAGE)
+         ------------------------------------------------------------------- -->
+    <section id="voucherSection" class="focus-dimmable reveal-card space-y-4">
+      <div class="px-1">
+        <span class="inline-block font-mono text-[11px] uppercase tracking-widest text-brass font-semibold bg-brass-soft px-2.5 py-1 rounded-full border border-brass/30">
+          Đặc quyền hẹn hò
+        </span>
+        <h2 class="font-serif text-2xl sm:text-[26px] font-bold text-ink-main mt-2">
+          Ví voucher của Người đẹp
+        </h2>
+        <p class="text-xs sm:text-sm text-ink-sub mt-1">
+          Bấm <strong class="text-terracotta font-semibold">“Nhận”</strong> để vé bay thẳng vào ví của em (tự lưu kể cả khi tải lại trang).
+        </p>
+      </div>
+
+      <div id="voucherList" class="space-y-3"></div>
+
+      <!-- Khung "Ví của em" -->
+      <div class="rounded-[24px] bg-cream-card border-2 border-dashed border-sage/60 p-5 shadow-xs">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">👛</span>
+            <h3 class="font-serif text-lg font-bold text-ink-main">Ví của em</h3>
+          </div>
+          <span
+            id="walletCountBadge"
+            class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-sage-soft text-sage"
+          >
+            0 / 3 vé
+          </span>
+        </div>
+
+        <div id="walletItemsContainer" class="space-y-2 text-sm text-ink-sub">
+          <p id="walletEmptyText" class="text-xs italic text-ink-muted py-2">
+            Chưa có vé nào trong ví. Chọn nhận vé phía trên để cất dành nhé!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         PHẦN 7: BỐC QUẺ ĐIỀU ƯỚC THÁNG THỨ 2
+         ------------------------------------------------------------------- -->
+    <section
+      id="fortuneSection"
+      class="focus-dimmable reveal-card bg-cream-card border border-paper-border rounded-[28px] p-6 sm:p-7 shadow-[0_12px_34px_rgba(42,33,29,0.06)]"
+    >
+      <div class="text-center">
+        <span class="inline-block font-mono text-[11px] uppercase tracking-widest text-sage font-semibold bg-sage-soft px-2.5 py-1 rounded-full">
+          Tháng thứ 2 sắp tới
+        </span>
+        <h2 class="font-serif text-2xl sm:text-[26px] font-bold text-ink-main mt-2">
+          Bốc quẻ điều ước tháng thứ 2
+        </h2>
+        <p class="text-xs sm:text-sm text-ink-sub mt-1 max-w-md mx-auto">
+          Bốc ngẫu nhiên một gợi ý kèo hẹn hò cho tháng tiếp theo của Long và Hậu.
+        </p>
+
+        <button
+          type="button"
+          id="drawFortuneBtn"
+          class="mt-5 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brass to-terracotta hover:opacity-95 text-[#FFFDF9] font-semibold text-sm shadow-md shadow-brass/25 active:scale-95 transition cursor-pointer"
+        >
+          <span>✨</span>
+          <span>Bốc quẻ điều ước</span>
+        </button>
+      </div>
+
+      <!-- Thẻ hiển thị quẻ được bốc -->
+      <div
+        id="fortuneResultCard"
+        class="hidden mt-5 rounded-2xl bg-brass-soft/80 border border-brass/45 p-5 text-center fortune-pop"
+      >
+        <div class="flex items-center justify-center gap-2 mb-1.5">
+          <span id="fortuneIndexTag" class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-cream-card text-brass border border-brass/30">
+            Quẻ #1
+          </span>
+        </div>
+        <p id="fortuneWishText" class="font-serif italic text-lg sm:text-xl text-ink-main leading-relaxed mt-1"></p>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         PHẦN 8: KẾT THÚC ("Cảm ơn vì 1 tháng vừa qua, Tụi mình đi tiếp nhé?")
+         ------------------------------------------------------------------- -->
+    <section
+      id="endingSection"
+      class="focus-dimmable reveal-card relative bg-cream-card border border-burgundy/25 rounded-[28px] p-6 sm:p-8 shadow-[0_14px_40px_rgba(142,68,61,0.09)] text-center"
+    >
+      <span class="font-hand text-xl text-burgundy">Chốt lại tháng đầu tiên...</span>
+      <h2 class="font-serif text-2xl sm:text-[28px] font-bold text-ink-main leading-snug mt-1.5">
+        Cảm ơn vì 1 tháng vừa qua, Tụi mình đi tiếp nhé?
+      </h2>
+
+      <!-- Khu vực nút Đồng ý & nút Từ chối né chuột/né chạm -->
+      <div id="endingActionArena" class="relative mt-6 min-h-[124px] flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <button
+          type="button"
+          id="acceptBtn"
+          class="z-10 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-burgundy to-terracotta hover:opacity-95 text-[#FFFDF9] font-semibold text-sm sm:text-base shadow-lg shadow-burgundy/25 active:scale-95 transition cursor-pointer"
+        >
+          Đồng ý 💗
+        </button>
+
+        <button
+          type="button"
+          id="evadeDeclineBtn"
+          class="z-10 px-6 py-3.5 rounded-2xl bg-cream-sand border border-ink-muted/40 text-ink-sub font-medium text-sm shadow-xs transition-all duration-150 select-none cursor-pointer"
+        >
+          Từ chối
+        </button>
+      </div>
+
+      <p id="declineTeaseCaption" class="mt-2 font-hand text-lg text-burgundy min-h-[26px]"></p>
+
+      <!-- Hộp lời nhắn hiện ra sau khi bấm Đồng ý -->
+      <div
+        id="acceptedConfirmationBox"
+        class="hidden mt-4 rounded-2xl bg-terracotta-light border border-terracotta/35 p-5 text-center fortune-pop"
+      >
+        <p class="font-hand text-2xl text-burgundy mb-1.5">💗 Đã chốt kèo sang tháng thứ 2 💗</p>
+        <p class="font-serif text-base sm:text-lg text-ink-main leading-relaxed">
+          Chốt kèo rồi nha Người đẹp! Cảm ơn Hậu vì đã đi cùng Long hết tháng đầu tiên. Tháng thứ 2 và nhiều tháng sau nữa, cứ từ từ, nhẹ nhàng và nắm tay nhau đi tiếp nhé.
+        </p>
+      </div>
+    </section>
+
+    <footer class="focus-dimmable text-center pt-2 pb-4">
+      <p class="font-hand text-lg text-ink-sub">
+        Làm riêng cho Hậu từ Long • 24/11/2026
+      </p>
+    </footer>
   </main>
+
+  <!-- Modal phóng to ảnh Polaroid khi chạm vào ảnh -->
+  <div
+    id="polaroidLightbox"
+    class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs items-center justify-center p-4"
+    onclick="closePolaroidLightbox()"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="bg-cream-card border border-brass/30 p-3.5 pb-5 rounded-2xl max-w-sm w-full shadow-2xl fortune-pop"
+    >
+      <img
+        id="lightboxImg"
+        src=""
+        alt="Ảnh kỷ niệm phóng to"
+        class="w-full max-h-[65vh] object-cover rounded-xl bg-cream-sand"
+      />
+      <div class="mt-3 text-center px-1">
+        <span id="lightboxDate" class="inline-block font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sage-soft text-sage"></span>
+        <p id="lightboxCaption" class="font-serif italic text-xl text-ink-main mt-2 leading-snug"></p>
+      </div>
+      <button
+        type="button"
+        onclick="closePolaroidLightbox()"
+        class="mt-4 w-full py-2.5 rounded-xl bg-cream-sand hover:bg-terracotta-light text-xs font-semibold text-ink-main transition cursor-pointer"
+      >
+        Đóng ảnh
+      </button>
+    </div>
+  </div>
 
   <script>
     // =========================================================================
-    // DỮ LIỆU CÂU CHUYỆN & CÁC CHẶNG TƯƠNG TÁC (Tui & Người đẹp)
+    // CẤU HÌNH DỮ LIỆU CHÍNH CỦA TRANG KỶ NIỆM 1 THÁNG
     // =========================================================================
-    const STORY_DATA = {
-      intro: {
-        badge: "Gửi riêng cho Người đẹp ✨",
-        emoji: "🫧",
-        title: "Có 6 mảnh ghép bí mật đang chờ Người đẹp mở khóa...",
-        desc: "Không phải văn mẫu ChatGPT đâu nha, toàn bộ là chuyện thật của tụi mình đó. Sẵn sàng nghịch thử chưa nào?",
-        btnText: "Bắt đầu khám phá 🚀"
+    const PASSCODE = "2411";
+    const START_ISO = "2026-11-24T19:00:00+07:00";
+    const START_TIMESTAMP = new Date(START_ISO).getTime();
+    const VOUCHER_STORAGE_KEY = "long_hau_1m_claimed_vouchers_v1";
+
+    const POLAROID_MILESTONES = [
+      {
+        id: "m1",
+        date: "24/11/2026",
+        photo: "p1.jpg",
+        caption: "First Date",
+        accentBadge: "bg-terracotta-light text-terracotta border-terracotta/25",
+        tiltClass: "-rotate-1",
       },
-      steps: [
-        {
-          // Chặng 1: Trắc nghiệm vui
-          badge: "Chặng 1 / 6 • Nồi lẩu gỡ tin đồn",
-          emoji: "🍲",
-          title: "Nồi lẩu gỡ tin đồn",
-          desc: "Hồi trước ở lớp tự nhiên có tin đồn tui có người yêu rồi. Nhờ pha 'kiến tạo' nào mà Người đẹp mới biết sự thật để gỡ bỏ tin đồn này?",
-          gameType: "quiz",
-          options: [
-            { text: "A. Nhờ tui lên loa phát thanh trường đính chính", reply: "Làm gì tới mức đó Người đẹp ơi 😂 Thử chọn lại đi!" },
-            { text: "B. Hôm đi ăn lẩu, có bạn trong nhóm hỏi tui có ny chưa nên Người đẹp nghe được", reply: "Chuẩn không cần chỉnh! Pha kiến tạo đi vào lòng người luôn 🍲" },
-            { text: "C. Nhờ ChatGPT giải thích giùm", reply: "Lại đổ thừa cho AI rồi, chọn lại lẹ nha 😆" }
-          ],
-          correctIndex: 1,
-          noteLabel: "Mảnh ghép #1 — Gỡ bỏ tin đồn",
-          noteContent: "Hôm đi ăn lẩu đó may mà có người bạn trong nhóm hỏi đúng câu 'có người yêu chưa' để tui trả lời 'chưa', chứ không chắc tin đồn ở lớp hại tui mang tiếng có bồ tới giờ luôn rồi. Cảm ơn Người đẹp vì đã nghe được, gỡ hiểu lầm và chủ động bật đèn xanh cho tui nha!"
-        },
-        {
-          // Chặng 2: Gõ 5 lần mở khóa hộp thoại
-          badge: "Chặng 2 / 6 • Giao tiếp kiểu AI",
-          emoji: "🤖",
-          title: "Giao tiếp kiểu AI",
-          desc: "Hệ thống phát hiện cuộc trò chuyện đang hơi nhạt nhạt giống ChatGPT. Gõ đủ 5 cái để chuyển sang chế độ người thật nha!",
-          gameType: "tap",
-          targetTaps: 5,
-          noteLabel: "Mảnh ghép #2 — Nhạt mà dính",
-          noteContent: "Hay chọc tụi mình nói chuyện nhạt nhạt như ChatGPT vậy thôi, chứ thật ra nhắn với Người đẹp câu nào tui cũng thấy vui hết trơn á. Nhạt kiểu này mà dính tới giờ mới hay chứ!"
-        },
-        {
-          // Chặng 3: Bấm giữ nút 2 giây sạc đầy Wi-Fi
-          badge: "Chặng 3 / 6 • Trạm phát Wi-Fi độc quyền",
-          emoji: "📶",
-          title: "Trạm phát Wi-Fi độc quyền",
-          desc: "Ngày nào đi học cũng có một trạm phát Wi-Fi bí mật chỉ cấp quyền truy cập cho duy nhất 1 thiết bị. Bấm giữ nút bên dưới để kết nối!",
-          gameType: "hold",
-          noteLabel: "Mảnh ghép #3 — Wi-Fi VIP trên lớp",
-          noteContent: "Bật mí một điểm tinh tế nhẹ: ngày nào đi học tui cũng bật phát mạng sẵn hết, mà trên lớp chỉ có duy nhất máy của Người đẹp là có lưu mật khẩu thôi đó. Không giới hạn TikTok luôn, tha hồ lướt nha!"
-        },
-        {
-          // Chặng 4: Bật công tắc đèn xanh 3 lần
-          badge: "Chặng 4 / 6 • Pha nhá đèn cực nhây",
-          emoji: "💡",
-          title: "Pha nhá đèn cực nhây",
-          desc: "Nhớ hôm tỏ tình không, Người đẹp nhây nhây nhá tín hiệu muốn cháy cả bóng đèn, ép tui phải tự nói ra nhưng tại não tui hơi load chậm nên làm người ta bất bình... Bấm bật lại công tắc đèn 3 lần để chuộc lỗi nào!",
-          gameType: "lightSwitch",
-          targetClicks: 3,
-          noteLabel: "Mảnh ghép #4 — Xin lỗi vì não hơi lag",
-          noteContent: "Công nhận hôm đó Người đẹp nhây thiệt sự, nhá tín hiệu cháy đèn luôn rồi mà cứ bắt tui phải tự mở lời trước. Tại não tui hơi lag nên load chậm một nhịp làm Người đẹp bất bình hehe, may mà cuối cùng cũng chốt đơn thành công!"
-        },
-        {
-          // Chặng 5: Chạm làm vỡ 3 bong bóng im lặng
-          badge: "Chặng 5 / 6 • Nhịp thở 5–10 giây",
-          emoji: "🫧",
-          title: "Nhịp thở 5–10 giây",
-          desc: "Tụi mình có một đặc sản: nói được một hai câu là im re tầm 5–10 giây xong mới nói tiếp. Chạm để khám phá điều đặc biệt trong khoảng lặng đó nhé!",
-          gameType: "bubbles",
-          noteLabel: "Mảnh ghép #5 — Khoảng lặng bình yên",
-          noteContent: "Tui cực kỳ thích cái kiểu tụi mình nói một hai câu rồi im 5–10 giây mới nói tiếp. Ở cạnh Người đẹp không cần phải cố gồng lên để tìm chuyện nói, cứ im lặng thoải mái vậy thôi mà tự nhiên thấy bình yên lắm."
-        },
-        {
-          // Chặng 6: Kéo thanh trượt mức độ ngại ngùng từ 100% xuống 0%
-          badge: "Chặng 6 / 6 • Lời thú nhận cuối cùng",
-          emoji: "🙈",
-          title: "Lời thú nhận cuối cùng",
-          desc: "Có một bí mật tui hay giấu kỹ vì hơi ngại. Người đẹp kéo thanh trượt bên dưới về 0% để mở khóa nha!",
-          gameType: "slider",
-          noteLabel: "Mảnh ghép #6 — Bí mật skinship",
-          noteContent: "Thú thật là tui muốn skinship với Người đẹp cực kỳ nhiều luôn (nắm tay, xoa đầu, khoác vai đủ kiểu...), nhưng tại hay ngại nên toàn đứng hình thôi. Đừng tưởng tui lạnh lùng nha, tại tui ngại đó!"
-        }
-      ],
-      outro: {
-        badge: "Hoàn thành 6 / 6 mảnh ghép 🎉",
-        emoji: "💙",
-        title: "Phiếu Quyền Lợi Dành Riêng Cho Người Đẹp 💙",
-        desc: "Chúc mừng Người đẹp đã mở khóa hết bí mật! Chọn ngay những quyền lợi bên dưới rồi bấm xác nhận để đổi quà nha:",
-        vouchers: [
-          "🤝 Nắm tay không cần lý do",
-          "💆‍♀️ Xoa đầu 5 phút",
-          "📶 Wi-Fi VIP trọn đời trên lớp",
-          "🫂 Một cái ôm bù đắp sự ngại ngùng",
-          "🍲 Đi ăn lẩu / cf bất cứ lúc nào"
-        ],
-        confirmBtnText: "Xác nhận chốt đơn 💌",
-        confirmMessage: "Đã lưu quyền lợi! Người đẹp chụp màn hình gửi cho Long để đổi quà liền nha 😘",
-        restartBtnText: "Nghịch lại từ đầu 🔄"
-      }
-    };
+      {
+        id: "m2",
+        date: "03/12/2026",
+        photo: "p2.jpg",
+        caption: "Đi dạo và ăn KFC",
+        accentBadge: "bg-brass-soft text-ink-main border-brass/35",
+        tiltClass: "rotate-1",
+      },
+      {
+        id: "m3",
+        date: "07/12/2026",
+        photo: "p3.jpg",
+        caption: "Em rủ đi net và đi cf ôn kỉ niệm",
+        accentBadge: "bg-sage-soft text-sage border-sage/30",
+        tiltClass: "-rotate-1",
+      },
+      {
+        id: "m4",
+        date: "08/12/2026",
+        photo: "p4.jpg",
+        caption: "Sinh nhật đầu tiên cùng nhau",
+        accentBadge: "bg-burgundy-soft text-burgundy border-burgundy/25",
+        tiltClass: "rotate-1",
+      },
+    ];
 
-    const app = document.getElementById("app");
-    const progressWrap = document.getElementById("progressWrap");
-    const progressFill = document.getElementById("progressFill");
-    const progressText = document.getElementById("progressText");
+    const IMPRESSION_CARDS = [
+      {
+        num: "01",
+        front: "Ấn tượng lúc đầu...",
+        back: "Lúc mới quen cứ nghĩ Người đẹp sẽ hơi khó đoán, ai ngờ gần nhau mới thấy đáng yêu với hay làm mấy trò cưng xỉu.",
+        frontAccent: "text-terracotta",
+        badgeBg: "bg-terracotta-light text-terracotta",
+      },
+      {
+        num: "02",
+        front: "Lúc ở cạnh nhau...",
+        back: "Thích nhất là mấy lúc ở cạnh nhau thấy tự nhiên, không gồng mình giữ ý tứ gì nhiều mà vẫn thấy yên bình.",
+        frontAccent: "text-sage",
+        badgeBg: "bg-sage-soft text-sage",
+      },
+      {
+        num: "03",
+        front: "Kèo rủ rê đỉnh nhất...",
+        back: "Hôm đi net rồi đi cà phê ôn kỷ niệm chẳng có kế hoạch gì trước cả, chỉ có hai đứa, sự nổi hứng và đi đâu đó dẫn lối mà lại thấy vui nhất.",
+        frontAccent: "text-brass",
+        badgeBg: "bg-brass-soft text-ink-main",
+      },
+      {
+        num: "04",
+        front: "Thói quen tui thích...",
+        back: "Em hay giỡn mặt tỉnh bơ, mà nhiều lúc tui lại tin thật mới chết chứ — xong bị chọc lại chỉ biết cười trừ.",
+        frontAccent: "text-burgundy",
+        badgeBg: "bg-burgundy-soft text-burgundy",
+      },
+      {
+        num: "05",
+        front: "Và có những lúc...",
+        back: "Chỉ cần ngồi cạnh nhau nghe vài chuyện lặt vặt cũng đủ thấy nhẹ đầu sau cả ngày dài rồi.",
+        frontAccent: "text-terracotta",
+        badgeBg: "bg-terracotta-light text-terracotta",
+      },
+      {
+        num: "06",
+        front: "Ngày 24/11 hôm đó...",
+        back: "Hôm đó chẳng nói được gì ngọt ngào quá mức, chỉ muốn nói hết cảm xúc thật vì sợ lỡ mất em.",
+        frontAccent: "text-burgundy",
+        badgeBg: "bg-burgundy-soft text-burgundy",
+      },
+    ];
 
-    let currentStep = -1; // -1: intro, 0..5: 6 chặng, 6: outro
-    let poppedCount = 0;
+    const DATE_VOUCHERS = [
+      {
+        id: "voucher-1",
+        tag: "VÉ 01 • ĂN NGON",
+        title: "1 chầu gà rán / ăn vặt theo yêu cầu",
+        desc: "Áp dụng cho một buổi tối thèm đồ ăn ngon, thích ăn gì cứ chỉ món.",
+      },
+      {
+        id: "voucher-2",
+        tag: "VÉ 02 • THƯ GIÃN",
+        title: "1 buổi đi dạo + cà phê tâm sự",
+        desc: "Không vội vã, đi dạo hóng gió rồi ngồi kể đủ chuyện trên đời.",
+      },
+      {
+        id: "voucher-3",
+        tag: "VÉ 03 • ĐẶC QUYỀN",
+        title: "1 lần đặc quyền chọn kèo / nhường phần thắng",
+        desc: "Hôm nay Hậu quyết định hết, từ quán nước tới mấy kèo giải trí.",
+      },
+    ];
 
-    // Tạo hiệu ứng bong bóng & trái tim bay lên khi mở khóa thành công
-    function spawnParticles(count = 8) {
-      const icons = ["💙", "✨", "🫧", "🤍", "💫", "🩵"];
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("div");
-        el.className = "floating-particle";
-        el.textContent = icons[Math.floor(Math.random() * icons.length)];
-        el.style.left = (15 + Math.random() * 70) + "vw";
-        el.style.top = (50 + Math.random() * 25) + "vh";
-        el.style.animationDelay = (i * 0.08) + "s";
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 2500);
-      }
-    }
+    const MONTH2_WISHES = [
+      "Đi làm một chầu đồ ăn / món tráng miệng mới mà cả hai chưa thử lần nào.",
+      "Làm một món đồ nhỏ hoặc chụp vài tấm ảnh kỷ niệm lưu lại riêng cho tháng thứ 2.",
+      "Một buổi chiều thư giãn đúng nghĩa: đi dạo, ngồi quán quen và bỏ qua hết deadline.",
+      "Thử một hoạt động mới mẻ hoặc rủ nhau chơi chung một tựa game/trò vui nào đó.",
+    ];
 
-    // Cập nhật thanh tiến trình phía trên
-    function updateProgress() {
-      const total = STORY_DATA.steps.length;
-      if (currentStep < 0) {
-        progressWrap.classList.add("hidden");
-        return;
-      }
-      progressWrap.classList.remove("hidden");
-      if (currentStep >= total) {
-        progressFill.style.width = "100%";
-        progressText.textContent = `${total} / ${total}`;
-        return;
-      }
-      const pct = (currentStep / total) * 100;
-      progressFill.style.width = `${pct}%`;
-      progressText.textContent = `${currentStep} / ${total}`;
-    }
-
-    // 1. Render màn hình mở đầu (Intro)
-    function renderIntro() {
-      updateProgress();
-      const d = STORY_DATA.intro;
-      app.innerHTML = `
-        <div class="animate-pop-in bg-white/85 backdrop-blur-md border border-white rounded-3xl p-7 sm:p-8 shadow-xl shadow-blue-900/10 text-center">
-          <span class="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 shadow-xs">
-            ${d.badge}
-          </span>
-          <div class="text-5xl mb-3 inline-block animate-gentle-bounce">${d.emoji}</div>
-          <h1 class="text-xl sm:text-2xl font-bold text-slate-800 mb-3 leading-snug">
-            ${d.title}
-          </h1>
-          <p class="text-sm sm:text-base text-slate-500 leading-relaxed mb-6">
-            ${d.desc}
-          </p>
-          <button onclick="nextStep()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:scale-95 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all cursor-pointer">
-            ${d.btnText}
-          </button>
-        </div>
-      `;
-    }
-
-    // 8. Render màn hình kết thúc (Outro) kèm Phiếu Quyền Lợi Skinship
-    function renderOutro() {
-      updateProgress();
-      spawnParticles(14);
-      const d = STORY_DATA.outro;
-
-      const vouchersHTML = d.vouchers.map((v, idx) => `
-        <label class="voucher-card flex items-center gap-3 p-3.5 rounded-2xl bg-sky-50/70 hover:bg-blue-50 border-2 border-blue-100 cursor-pointer transition-all select-none">
-          <input type="checkbox" value="${v}" onchange="toggleVoucherStyle(this)" class="w-5 h-5 accent-blue-600 rounded-md cursor-pointer" />
-          <span class="text-sm sm:text-base font-bold text-slate-700 text-left flex-1">${v}</span>
-        </label>
-      `).join("");
-
-      app.innerHTML = `
-        <div class="animate-pop-in bg-white/90 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-blue-900/10 text-center">
-          <span class="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3.5 py-1.5 rounded-full mb-3">
-            ${d.badge}
-          </span>
-          <div class="text-5xl mb-2.5 inline-block animate-gentle-bounce">${d.emoji}</div>
-          <h1 class="text-xl sm:text-2xl font-bold text-slate-800 mb-2 leading-snug">
-            ${d.title}
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-5">
-            ${d.desc}
-          </p>
-
-          <!-- Danh sách các thẻ voucher có thể tích chọn nhiều món -->
-          <div class="flex flex-col gap-2.5 mb-5">
-            ${vouchersHTML}
-          </div>
-
-          <!-- Thông báo sau khi bấm Xác nhận chốt đơn -->
-          <div id="confirmBox" class="hidden bg-blue-50 border-2 border-blue-300 rounded-2xl p-4 mb-4 text-sm sm:text-base font-bold text-blue-700 leading-relaxed animate-reveal-note">
-            ${d.confirmMessage}
-          </div>
-
-          <div class="flex flex-col gap-2.5">
-            <button id="confirmBtn" onclick="confirmVouchers()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:scale-95 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all cursor-pointer">
-              ${d.confirmBtnText}
-            </button>
-            <button onclick="restart()" class="w-full py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-600 font-bold text-sm transition-all cursor-pointer">
-              ${d.restartBtnText}
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    // Đổi viền thẻ voucher khi Người đẹp tích chọn
-    function toggleVoucherStyle(checkbox) {
-      const card = checkbox.closest(".voucher-card");
-      if (checkbox.checked) {
-        card.classList.remove("border-blue-100", "bg-sky-50/70");
-        card.classList.add("border-blue-500", "bg-blue-50", "shadow-sm");
-      } else {
-        card.classList.add("border-blue-100", "bg-sky-50/70");
-        card.classList.remove("border-blue-500", "bg-blue-50", "shadow-sm");
-      }
-    }
-
-    // Xử lý nút xác nhận chốt đơn quyền lợi
-    function confirmVouchers() {
-      const checked = document.querySelectorAll(".voucher-card input:checked");
-      const confirmBox = document.getElementById("confirmBox");
-      const confirmBtn = document.getElementById("confirmBtn");
-
-      if (checked.length === 0) {
-        // Nhắc nhẹ nếu chưa tích chọn thẻ nào
-        confirmBox.classList.remove("hidden");
-        confirmBox.textContent = "Người đẹp tích chọn ít nhất 1 quyền lợi ở trên đã nha 🥺✨";
-        return;
-      }
-
-      confirmBox.classList.remove("hidden");
-      confirmBox.textContent = STORY_DATA.outro.confirmMessage;
-      confirmBtn.textContent = "Đã chốt đơn thành công ✅";
-      spawnParticles(12);
-    }
-
-    // Mở khóa lời nhắn của chặng hiện tại
-    function unlockNote(stepIndex) {
-      const noteBox = document.getElementById("noteBox");
-      const nextBtn = document.getElementById("nextBtn");
-      const gameArea = document.getElementById("gameArea");
-
-      if (noteBox && noteBox.classList.contains("hidden")) {
-        noteBox.classList.remove("hidden");
-        noteBox.classList.add("animate-reveal-note");
-        if (gameArea) gameArea.classList.add("hidden");
-        if (nextBtn) nextBtn.classList.remove("hidden");
-
-        const total = STORY_DATA.steps.length;
-        progressFill.style.width = `${((stepIndex + 1) / total) * 100}%`;
-        progressText.textContent = `${stepIndex + 1} / ${total}`;
-        spawnParticles(7);
-      }
-    }
-
-    // Render từng chặng trong 6 chặng mini-game
-    function renderStep(index) {
-      updateProgress();
-      const s = STORY_DATA.steps[index];
-      let gameHTML = "";
-
-      if (s.gameType === "quiz") {
-        // Chặng 1: Trắc nghiệm vui
-        const opts = s.options.map((o, idx) => `
-          <button onclick="handleQuiz(${index}, ${idx})" class="w-full text-left p-3.5 rounded-2xl bg-slate-100/90 hover:bg-blue-50 border-2 border-transparent hover:border-blue-300 text-slate-700 font-semibold text-sm sm:text-base transition-all active:scale-98 cursor-pointer">
-            ${o.text}
-          </button>
-        `).join("");
-        gameHTML = `
-          <div id="gameArea" class="mb-3">
-            <div class="flex flex-col gap-2.5 mb-3">${opts}</div>
-            <div id="quizFeedback" class="text-sm font-bold text-blue-600 min-h-[24px]"></div>
-          </div>
-        `;
-      } else if (s.gameType === "tap") {
-        // Chặng 2: Gõ 5 lần mở khóa hộp thoại
-        gameHTML = `
-          <div id="gameArea" class="bg-blue-50/80 rounded-2xl p-5 mb-5 border border-blue-100">
-            <button id="tapBtn" class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white text-3xl shadow-lg shadow-blue-500/30 active:scale-90 transition-transform cursor-pointer mb-2.5 inline-flex items-center justify-center">
-              🤖
-            </button>
-            <div id="tapHint" class="text-sm font-bold text-blue-600">
-              Còn ${s.targetTaps} lần gõ nữa để tắt chế độ AI...
-            </div>
-          </div>
-        `;
-      } else if (s.gameType === "hold") {
-        // Chặng 3: Bấm giữ 2 giây sạc đầy Wi-Fi 100%
-        gameHTML = `
-          <div id="gameArea" class="mb-5">
-            <button id="holdBtn" class="relative w-full py-4 px-5 rounded-2xl bg-slate-200 text-slate-800 font-bold text-base overflow-hidden select-none cursor-pointer shadow-inner">
-              <div id="holdProgress" class="absolute inset-y-0 left-0 w-0 bg-gradient-to-r from-sky-400 to-blue-600 transition-all duration-75"></div>
-              <span id="holdText" class="relative z-10 transition-colors">Bấm giữ để kết nối Wi-Fi (0%) 📶</span>
-            </button>
-          </div>
-        `;
-      } else if (s.gameType === "lightSwitch") {
-        // Chặng 4: Bật công tắc đèn xanh 3 lần
-        gameHTML = `
-          <div id="gameArea" class="bg-slate-100/90 rounded-2xl p-5 mb-5 border border-slate-200 transition-all duration-300" id="lightBox">
-            <button id="lightBtn" class="w-20 h-20 rounded-full bg-slate-300 text-slate-600 text-3xl shadow-md active:scale-90 transition-all duration-300 cursor-pointer mb-2.5 inline-flex items-center justify-center">
-              💡
-            </button>
-            <div id="lightHint" class="text-sm font-bold text-slate-600">
-              Đèn đang tắt... Bấm bật 3 lần nha (0 / 3)
-            </div>
-          </div>
-        `;
-      } else if (s.gameType === "bubbles") {
-        // Chặng 5: Chạm làm vỡ 3 bong bóng im lặng
-        gameHTML = `
-          <div id="gameArea" class="flex justify-center gap-4 mb-6 py-2">
-            <button onclick="popBubble(this, ${index})" class="w-16 h-16 rounded-full bg-blue-50 border-2 border-blue-300 text-2xl flex items-center justify-center shadow-sm hover:scale-105 active:scale-90 transition-all cursor-pointer">🫧</button>
-            <button onclick="popBubble(this, ${index})" class="w-16 h-16 rounded-full bg-blue-50 border-2 border-blue-300 text-2xl flex items-center justify-center shadow-sm hover:scale-105 active:scale-90 transition-all cursor-pointer">🫧</button>
-            <button onclick="popBubble(this, ${index})" class="w-16 h-16 rounded-full bg-blue-50 border-2 border-blue-300 text-2xl flex items-center justify-center shadow-sm hover:scale-105 active:scale-90 transition-all cursor-pointer">🫧</button>
-          </div>
-        `;
-      } else if (s.gameType === "slider") {
-        // Chặng 6: Kéo thanh trượt Mức độ ngại ngùng từ 100% xuống 0%
-        gameHTML = `
-          <div id="gameArea" class="bg-blue-50/80 rounded-2xl p-5 mb-5 border border-blue-100">
-            <div class="flex justify-between items-center text-xs sm:text-sm font-bold text-blue-700 mb-3">
-              <span>Mức độ ngại ngùng:</span>
-              <span id="shyValue" class="bg-white px-2.5 py-0.5 rounded-full text-blue-600 shadow-xs">100% 🙈</span>
-            </div>
-            <input id="shySlider" type="range" min="0" max="100" value="100" class="shy-slider mb-2" />
-            <div class="flex justify-between text-[11px] font-semibold text-slate-400">
-              <span>0% (Mở khóa bí mật)</span>
-              <span>100% (Siêu ngại)</span>
-            </div>
-          </div>
-        `;
-      }
-
-      const isLast = index === STORY_DATA.steps.length - 1;
-
-      app.innerHTML = `
-        <div class="animate-pop-in bg-white/90 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-blue-900/10 text-center">
-          <span class="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3.5 py-1.5 rounded-full mb-3.5">
-            ${s.badge}
-          </span>
-          <div class="text-5xl mb-3 inline-block animate-gentle-bounce">${s.emoji}</div>
-          <h2 class="text-xl font-bold text-slate-800 mb-2.5 leading-snug">
-            ${s.title}
-          </h2>
-          <p class="text-sm sm:text-base text-slate-500 leading-relaxed mb-5">
-            ${s.desc}
-          </p>
-
-          ${gameHTML}
-
-          <!-- Hộp lời nhắn nhủ mở khóa sau khi vượt qua mini-game -->
-          <div id="noteBox" class="hidden bg-sky-50/80 border-2 border-dashed border-blue-300 rounded-2xl p-4 sm:p-5 mb-5 text-left">
-            <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-              <span>💌</span> ${s.noteLabel}
-            </div>
-            <div class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed whitespace-pre-line">${s.noteContent}</div>
-          </div>
-
-          <button id="nextBtn" onclick="nextStep()" class="hidden w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 active:scale-95 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all cursor-pointer">
-            ${isLast ? "Nhận Phiếu Quyền Lợi 🎁" : "Mở tiếp mảnh ghép sau ➡️"}
-          </button>
-        </div>
-      `;
-
-      // Gắn sự kiện tương tác cho Chặng 2 (Gõ 5 lần)
-      if (s.gameType === "tap") {
-        let count = 0;
-        const tapBtn = document.getElementById("tapBtn");
-        const tapHint = document.getElementById("tapHint");
-        tapBtn.addEventListener("click", () => {
-          count++;
-          const left = s.targetTaps - count;
-          if (left > 0) {
-            tapHint.textContent = `Còn ${left} lần gõ nữa để tắt chế độ AI...`;
-          } else {
-            tapBtn.textContent = "🥰";
-            unlockNote(index);
-          }
-        });
-      }
-
-      // Gắn sự kiện tương tác cho Chặng 3 (Bấm giữ nút 2 giây trên cả chuột và cảm ứng)
-      if (s.gameType === "hold") {
-        const holdBtn = document.getElementById("holdBtn");
-        const holdProgress = document.getElementById("holdProgress");
-        const holdText = document.getElementById("holdText");
-        let holdTimer = null;
-        let pct = 0;
-
-        const startHold = (e) => {
-          if (e.cancelable) e.preventDefault();
-          if (holdTimer) return;
-          holdTimer = setInterval(() => {
-            pct += 3; // Khoảng 2 giây (34 nhịp * 60ms) đạt 100%
-            const displayPct = Math.min(pct, 100);
-            holdProgress.style.width = `${displayPct}%`;
-            holdText.textContent = `Đang sạc tín hiệu Wi-Fi... (${displayPct}%) 📶`;
-            if (displayPct >= 52) holdText.classList.add("text-white");
-            if (displayPct >= 100) {
-              clearInterval(holdTimer);
-              holdTimer = null;
-              unlockNote(index);
-            }
-          }, 60);
-        };
-
-        const endHold = () => {
-          if (pct < 100 && holdTimer) {
-            clearInterval(holdTimer);
-            holdTimer = null;
-            pct = 0;
-            holdProgress.style.width = "0%";
-            holdText.textContent = "Giữ chặt đủ 2 giây nha Người đẹp 📶";
-            holdText.classList.remove("text-white");
-          }
-        };
-
-        holdBtn.addEventListener("mousedown", startHold);
-        holdBtn.addEventListener("touchstart", startHold, { passive: false });
-        window.addEventListener("mouseup", endHold);
-        window.addEventListener("touchend", endHold);
-      }
-
-      // Gắn sự kiện tương tác cho Chặng 4 (Bật công tắc đèn 3 lần cho sáng rực)
-      if (s.gameType === "lightSwitch") {
-        let clicks = 0;
-        const lightBtn = document.getElementById("lightBtn");
-        const lightHint = document.getElementById("lightHint");
-        const gameArea = document.getElementById("gameArea");
-
-        lightBtn.addEventListener("click", () => {
-          clicks++;
-          if (clicks === 1) {
-            lightBtn.className = "w-20 h-20 rounded-full bg-amber-200 text-amber-700 text-3xl shadow-md shadow-amber-200/50 active:scale-90 transition-all duration-300 cursor-pointer mb-2.5 inline-flex items-center justify-center";
-            lightHint.textContent = "Đèn hơi le lói rồi... Bấm thêm 2 lần nữa (1 / 3)";
-          } else if (clicks === 2) {
-            lightBtn.className = "w-20 h-20 rounded-full bg-emerald-300 text-emerald-900 text-3xl shadow-lg shadow-emerald-300/60 active:scale-90 transition-all duration-300 cursor-pointer mb-2.5 inline-flex items-center justify-center";
-            lightHint.textContent = "Sắp sáng rực rồi! Thêm 1 lần nữa thôi (2 / 3)";
-          } else if (clicks >= 3) {
-            lightBtn.className = "w-20 h-20 rounded-full bg-emerald-400 text-white text-3xl shadow-xl shadow-emerald-400/80 ring-4 ring-emerald-200 scale-110 transition-all duration-300 cursor-pointer mb-2.5 inline-flex items-center justify-center";
-            gameArea.classList.add("bg-emerald-50", "border-emerald-200");
-            lightHint.textContent = "Đèn xanh sáng rực rỡ luôn rồi! 💚 (3 / 3)";
-            setTimeout(() => unlockNote(index), 450);
-          }
-        });
-      }
-
-      // Gắn sự kiện tương tác cho Chặng 6 (Kéo thanh trượt từ 100% xuống 0%)
-      if (s.gameType === "slider") {
-        const shySlider = document.getElementById("shySlider");
-        const shyValue = document.getElementById("shyValue");
-
-        const handleSlide = () => {
-          const val = parseInt(shySlider.value, 10);
-          if (val > 50) {
-            shyValue.textContent = `${val}% 🙈`;
-          } else if (val > 0) {
-            shyValue.textContent = `${val}% 😳`;
-          } else {
-            shyValue.textContent = `0% 🥰`;
-            shySlider.disabled = true;
-            setTimeout(() => unlockNote(index), 250);
-          }
-        };
-
-        shySlider.addEventListener("input", handleSlide);
-        shySlider.addEventListener("change", handleSlide);
-      }
-    }
-
-    // Xử lý Chặng 1 (Trắc nghiệm vui)
-    function handleQuiz(stepIndex, choiceIndex) {
-      const s = STORY_DATA.steps[stepIndex];
-      const feedback = document.getElementById("quizFeedback");
-      feedback.textContent = s.options[choiceIndex].reply;
-      if (choiceIndex === s.correctIndex) {
-        setTimeout(() => unlockNote(stepIndex), 750);
-      }
-    }
-
-    // Xử lý Chặng 5 (Chạm làm vỡ 3 bong bóng)
-    function popBubble(el, stepIndex) {
-      if (el.dataset.popped === "true") return;
-      el.dataset.popped = "true";
-      el.style.transform = "scale(0)";
-      el.style.opacity = "0";
-      el.style.pointerEvents = "none";
-      poppedCount++;
-      if (poppedCount >= 3) {
-        poppedCount = 0;
-        setTimeout(() => unlockNote(stepIndex), 250);
-      }
-    }
-
-    // Chuyển sang bước tiếp theo
-    function nextStep() {
-      currentStep++;
-      if (currentStep < STORY_DATA.steps.length) {
-        renderStep(currentStep);
-      } else {
-        renderOutro();
-      }
-    }
-
-    // Nghịch lại từ đầu
-    function restart() {
-      currentStep = -1;
-      poppedCount = 0;
-      renderIntro();
-    }
-
-    // Khởi chạy ứng dụng khi tải trang xong
-    window.addEventListener("DOMContentLoaded", renderIntro);
-  </script>
-</body>
-</html>
+    const DECLINE_TEASES = [
+      "Ủa, bấm trượt rồi kìa Người đẹp ơi!",
+      "Nút Từ chối đang bận đi dạo, bấm Đồng ý đi nè 💗",
+      "Chạy hoài luôn á, thử chạm lại xem sao 👀",
+      "Tháng
