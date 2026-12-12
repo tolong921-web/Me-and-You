@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14100E" />
   <title>Kỷ niệm 1 tháng — Long &amp; Người đẹp</title>
 
   <!-- Nạp đầy đủ bộ font tiếng Việt: Be Vietnam Pro, Playfair Display, Patrick Hand, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap&subset=vietnamese"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap"
     rel="stylesheet"
   />
 
@@ -223,7 +224,7 @@
     .flip-card-inner {
       position: relative;
       width: 100%;
-      min-height: 174px;
+      min-height: 210px;
       transform-style: preserve-3d;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -283,15 +284,19 @@
       z-index: 60;
       animation: burstHeart 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal-card { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 
-<body class="antialiased selection:bg-terracotta/20 selection:text-ink-main">
+<body class="overflow-hidden antialiased selection:bg-terracotta/20 selection:text-ink-main">
 
   <!-- =====================================================================
        THANH TIẾN TRÌNH CUỘN Ở TRÊN CÙNG
        ===================================================================== -->
-  <div class="fixed top-0 inset-x-0 z-40 h-1.5 bg-cream-sand/90 backdrop-blur-xs">
+  <div class="fixed top-0 inset-x-0 z-40 h-1.5 bg-cream-sand/90 backdrop-blur-sm">
     <div
       id="scrollProgressBar"
       class="h-full w-0 bg-gradient-to-r from-terracotta via-brass to-burgundy transition-[width] duration-100 rounded-r-full"
@@ -343,19 +348,19 @@
         Kỷ niệm 1 tháng tụi mình
       </h1>
       <p class="text-xs sm:text-sm text-[#D7C7BC] mt-2 leading-relaxed">
-        Nhập mật mã ngày quen nhau (<span class="font-mono text-[#F3C88B] font-semibold">2411</span>) để mở khóa hành trình và bật âm thanh.
+        Nhập 4 số bất kỳ (gợi ý: <span class="font-mono text-[#F3C88B] font-semibold">2411</span>) để mở khóa hành trình và bật âm thanh.
       </p>
 
       <!-- Ô nhập mật khẩu -->
-      <form id="unlockForm" class="mt-5 space-y-3">
+      <form id="unlockForm" novalidate onsubmit="return false" class="mt-5 space-y-3">
         <div>
           <label for="passcodeInput" class="sr-only">Mật khẩu mở khóa</label>
           <input
             type="password"
             id="passcodeInput"
             inputmode="numeric"
-            maxlength="12"
-            placeholder="Nhập mật khẩu (2411)"
+            maxlength="4"
+            placeholder="Nhập 4 số bất kỳ"
             autocomplete="off"
             class="w-full text-center font-mono text-lg tracking-[0.28em] bg-[#14100E] text-[#FFFDF9] placeholder:text-[#8E7D72] placeholder:tracking-normal placeholder:text-sm border border-brass/40 focus:border-terracotta rounded-2xl px-4 py-3 focus:outline-none transition"
           />
@@ -389,7 +394,7 @@
   <!-- =====================================================================
        TRANG CHÍNH SAU KHI MỞ KHÓA
        ===================================================================== -->
-  <main id="mainExperience" class="max-w-xl mx-auto px-4 pt-8 pb-20 space-y-8">
+  <main id="mainExperience" class="hidden max-w-xl mx-auto px-4 pt-8 pb-20 space-y-8">
 
     <!-- -------------------------------------------------------------------
          PHẦN 2: ĐẾM NGÀY (CHẠY TỪ 0 ĐẾN NGÀY HIỆN TẠI + SAO RƠI, ĐOM ĐÓM, TIM BAY)
@@ -552,10 +557,7 @@
       </div>
 
       <!-- Thẻ audio ẩn dùng file thực tế khi đưa lên GitHub Pages -->
-      <audio id="confessionAudioEl" preload="metadata">
-        <source src="T%E1%BB%A5i%20m%C3%ACnh.m4a" type="audio/mp4" />
-        <source src="Tụi mình.m4a" type="audio/mp4" />
-      </audio>
+      <audio id="confessionAudioEl" preload="metadata" src="T%E1%BB%A5i%20m%C3%ACnh.m4a"></audio>
     </section>
 
     <!-- -------------------------------------------------------------------
@@ -596,7 +598,7 @@
       <div id="voucherList" class="space-y-3"></div>
 
       <!-- Khung "Ví của em" -->
-      <div class="rounded-[24px] bg-cream-card border-2 border-dashed border-sage/60 p-5 shadow-xs">
+      <div class="rounded-[24px] bg-cream-card border-2 border-dashed border-sage/60 p-5 shadow-sm">
         <div class="flex items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
             <span class="text-xl">👛</span>
@@ -623,7 +625,7 @@
          ------------------------------------------------------------------- -->
     <section
       id="fortuneSection"
-      class="focus-dimmable reveal-card bg-cream-card border border-paper-border rounded-[28px] p-6 sm:p-7 shadow-[0_12px_34px_rgba(42,33,29,0.06)]"
+      class="focus-dimmable reveal-card bg-cream-card border border-brass/30 rounded-[28px] p-6 sm:p-7 shadow-[0_12px_34px_rgba(42,33,29,0.06)]"
     >
       <div class="text-center">
         <span class="inline-block font-mono text-[11px] uppercase tracking-widest text-sage font-semibold bg-sage-soft px-2.5 py-1 rounded-full">
@@ -673,7 +675,7 @@
       </h2>
 
       <!-- Khu vực nút Đồng ý & nút Từ chối né chuột/né chạm -->
-      <div id="endingActionArena" class="relative mt-6 min-h-[124px] flex flex-col sm:flex-row items-center justify-center gap-3.5">
+      <div id="endingActionArena" class="relative mt-6 min-h-[150px] flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <button
           type="button"
           id="acceptBtn"
@@ -685,7 +687,7 @@
         <button
           type="button"
           id="evadeDeclineBtn"
-          class="z-10 px-6 py-3.5 rounded-2xl bg-cream-sand border border-ink-muted/40 text-ink-sub font-medium text-sm shadow-xs transition-all duration-150 select-none cursor-pointer"
+          class="z-10 px-6 py-3.5 rounded-2xl bg-cream-sand border border-ink-muted/40 text-ink-sub font-medium text-sm shadow-sm transition-all duration-150 select-none cursor-pointer"
         >
           Từ chối
         </button>
@@ -715,7 +717,7 @@
   <!-- Modal phóng to ảnh Polaroid khi chạm vào ảnh -->
   <div
     id="polaroidLightbox"
-    class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs items-center justify-center p-4"
+    class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4"
     onclick="closePolaroidLightbox()"
   >
     <div
@@ -863,4 +865,430 @@
       "Ủa, bấm trượt rồi kìa Người đẹp ơi!",
       "Nút Từ chối đang bận đi dạo, bấm Đồng ý đi nè 💗",
       "Chạy hoài luôn á, thử chạm lại xem sao 👀",
-      "Tháng
+      "Tháng sau nút này nghỉ phép luôn đó nha 😌",
+      "Thôi đừng đuổi theo nữa, Đồng ý cho lẹ đi mà 🥹",
+    ];
+    MONTH2_WISHES.push(
+      "Cùng nhau xem một bộ phim và chọn món ăn vặt để nhâm nhi suốt buổi.",
+      "Viết cho nhau một lá thư tay nhỏ để đọc lại vào tháng thứ 3."
+    );
+
+    // ======================= TIỆN ÍCH =======================
+    const $ = (id) => document.getElementById(id);
+    const rand = (a, b) => Math.random() * (b - a) + a;
+    const pad = (n) => String(n).padStart(2, "0");
+    const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); };
+    const run = (name, fn) => { try { fn(); } catch (e) { console.error("[" + name + "]", e); } };
+    const mkStore = (kind) => ({
+      get(k) { try { return window[kind].getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { window[kind].setItem(k, v); } catch (e) {} },
+    });
+    const ls = mkStore("localStorage");
+    const ss = mkStore("sessionStorage");
+    const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const UNLOCK_KEY = "long_hau_1m_unlocked_v1";
+    const ACCEPT_KEY = "long_hau_1m_accepted_v1";
+
+    const placeholder = (t) => "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C9BB"/><stop offset="1" stop-color="#E9D3B0"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><text x="200" y="150" font-size="56" text-anchor="middle">💗</text><text x="200" y="205" font-size="16" fill="#6E5D53" text-anchor="middle" font-family="sans-serif">' + t + "</text></svg>"
+    );
+
+    // ======================= ÂM THANH DỰ PHÒNG (Web Audio) =======================
+    const Synth = {
+      ctx: null, master: null, timer: null, step: 0,
+      init() {
+        if (this.ctx) return true;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0;
+        this.master.connect(this.ctx.destination);
+        return true;
+      },
+      start(vol) {
+        if (!this.init()) return;
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        this.master.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.3);
+        if (this.timer) return;
+        const N = [261.6, 329.6, 392, 523.3, 392, 329.6, 293.7, 392];
+        this.timer = setInterval(() => {
+          const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = "sine"; o.frequency.value = N[this.step++ % N.length];
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.5, t + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 1.6);
+          o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 1.7);
+        }, 700);
+      },
+      stop() {
+        clearInterval(this.timer); this.timer = null;
+        if (this.ctx) this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.15);
+      },
+    };
+
+    // ======================= NHẠC NỀN =======================
+    let voiceOn = false;
+    const bgm = {
+      el: null, on: false, failed: false,
+      init() {
+        this.el = new Audio("piano.mp3");
+        this.el.loop = true; this.el.volume = 0.35;
+        this.el.addEventListener("error", () => {
+          this.failed = true;
+          if (this.on && !voiceOn) Synth.start(0.12);
+          this.ui();
+        });
+        $("bgmToggleBtn").addEventListener("click", () => this.toggle());
+      },
+      ui() {
+        $("bgmDot").className = "w-2.5 h-2.5 rounded-full " + (this.on ? "bg-sage animate-pulse" : "bg-ink-muted");
+        $("bgmLabel").textContent = "Nhạc nền: " + (this.on ? "Đang phát" : "Đang tắt");
+        $("bgmSourceTag").textContent = this.failed ? "dự phòng" : "piano.mp3";
+      },
+      async play() {
+        this.on = true; this.ui();
+        if (voiceOn) return;
+        if (!this.failed && !this.el.error) {
+          try { await this.el.play(); return; }
+          catch (e) { if (e && e.name === "NotAllowedError") { this.on = false; this.ui(); return; } }
+        }
+        this.failed = true; Synth.start(0.12); this.ui();
+      },
+      pause() { if (this.el) this.el.pause(); Synth.stop(); },
+      toggle() { if (this.on) { this.on = false; this.pause(); this.ui(); } else this.play(); },
+    };
+
+    // ======================= VOICE TỎ TÌNH =======================
+    const audio = $("confessionAudioEl");
+    let vFallback = false, vTimer = null, vPos = 0, vDur = 45, waveT = null;
+
+    function setFocus(on) {
+      document.body.classList.toggle("voice-focus-active", on);
+      $("focusModeText").textContent = on ? "Thoát tập trung" : "Chế độ tập trung";
+      $("focusModeIcon").textContent = on ? "✕" : "🎯";
+    }
+    function vUi(cur, dur) {
+      $("voiceProgressFill").style.width = (dur ? Math.min(100, (cur / dur) * 100) : 0) + "%";
+      $("voiceTimeLabel").textContent = fmt(cur) + " / " + fmt(dur);
+    }
+    function wave(on) {
+      clearInterval(waveT);
+      const bars = document.querySelectorAll("#waveformBars .eq-bar");
+      if (on && !reduceMotion) {
+        waveT = setInterval(() => bars.forEach((b, i) => {
+          b.style.height = rand(8, 38) + "px";
+          b.style.backgroundColor = i % 3 ? "#F6C88B" : "#F5B29E";
+        }), 130);
+      } else bars.forEach((b) => { b.style.height = "12px"; b.style.backgroundColor = "rgba(255,255,255,.25)"; });
+    }
+    function setVoiceUi(on, status) {
+      voiceOn = on;
+      $("voicePlayIcon").textContent = on ? "❚❚" : "▶";
+      $("voiceStatusText").textContent = status;
+      wave(on); setFocus(on);
+    }
+    async function voiceStart() {
+      bgm.pause();
+      if (!vFallback && !audio.error) {
+        try { await audio.play(); setVoiceUi(true, "Đang phát lời tỏ tình…"); return; }
+        catch (e) { if (e && e.name === "NotAllowedError") { if (bgm.on) bgm.play(); return; } }
+      }
+      vFallback = true;
+      $("voiceAudioNote").textContent = "Chưa tìm thấy file Tụi mình.m4a cạnh trang này nên đang phát giai điệu dự phòng. Hãy đặt file cùng thư mục để nghe voice thật nhé.";
+      Synth.start(0.18);
+      setVoiceUi(true, "Đang phát (bản dự phòng)");
+      clearInterval(vTimer);
+      vTimer = setInterval(() => { vPos += 0.25; vUi(vPos, vDur); if (vPos >= vDur) voiceEnd(); }, 250);
+    }
+    function voiceStop(status) {
+      if (vFallback) { clearInterval(vTimer); Synth.stop(); } else audio.pause();
+      setVoiceUi(false, status || "Đã tạm dừng");
+      if (bgm.on) bgm.play();
+    }
+    function voiceEnd() {
+      vPos = 0;
+      if (!vFallback) audio.currentTime = 0;
+      vUi(0, vFallback ? vDur : audio.duration || vDur);
+      voiceStop("Sẵn sàng phát lại");
+    }
+    function initVoice() {
+      const w = $("waveformBars");
+      for (let i = 0; i < 32; i++) { const b = document.createElement("div"); b.className = "eq-bar"; w.appendChild(b); }
+      wave(false);
+      $("voicePlayBtn").addEventListener("click", () => (voiceOn ? voiceStop() : voiceStart()));
+      audio.addEventListener("loadedmetadata", () => { if (isFinite(audio.duration)) { vDur = audio.duration; vUi(0, vDur); } });
+      audio.addEventListener("timeupdate", () => { if (!vFallback && isFinite(audio.duration)) vUi(audio.currentTime, audio.duration); });
+      audio.addEventListener("ended", voiceEnd);
+      audio.addEventListener("error", () => { vFallback = true; });
+      $("voiceProgressTrack").addEventListener("click", (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        if (vFallback || audio.error || !isFinite(audio.duration)) { vPos = p * vDur; vUi(vPos, vDur); }
+        else audio.currentTime = p * audio.duration;
+      });
+      $("focusModeBtn").addEventListener("click", () => setFocus(!document.body.classList.contains("voice-focus-active")));
+    }
+
+    // ======================= ĐẾM NGÀY =======================
+    let counterTimer = null, counterAnimating = false;
+    function counterTick() {
+      const s = Math.floor(Math.max(0, Date.now() - START_TIMESTAMP) / 1000);
+      const d = Math.floor(s / 86400);
+      $("liveDays").textContent = pad(d);
+      $("liveHours").textContent = pad(Math.floor((s % 86400) / 3600));
+      $("liveMinutes").textContent = pad(Math.floor((s % 3600) / 60));
+      $("liveSeconds").textContent = pad(s % 60);
+      if (!counterAnimating) $("dayCounterNumber").textContent = d;
+      return d;
+    }
+    function startCounter() {
+      if (counterTimer) return;
+      const d = counterTick();
+      counterTimer = setInterval(counterTick, 1000);
+      if (d > 0 && !reduceMotion) {
+        counterAnimating = true;
+        const t0 = performance.now();
+        const step = (t) => {
+          const p = Math.min(1, (t - t0) / 1400);
+          $("dayCounterNumber").textContent = Math.round(d * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step); else counterAnimating = false;
+        };
+        requestAnimationFrame(step);
+      }
+    }
+    function initParticles() {
+      const L = $("ambientParticlesLayer");
+      if (!L || L.childElementCount || reduceMotion) return;
+      const kinds = [["✦", "starFall", "#F6C88B"], ["•", "fireflyDrift", "#CFE0D0"], ["♥", "heartFloatUp", "#F5B29E"]];
+      for (let i = 0; i < 20; i++) {
+        const [ch, an, col] = kinds[i % 3], s = document.createElement("span");
+        s.className = "ambient-particle"; s.textContent = ch;
+        const top = an === "heartFloatUp" ? rand(60, 95) : an === "fireflyDrift" ? rand(10, 90) : rand(0, 20);
+        s.style.cssText = `left:${rand(2, 96)}%;top:${top}%;font-size:${rand(9, 16)}px;color:${col};opacity:0;animation:${an} ${rand(6, 11)}s ${rand(0, 6)}s infinite ${an === "fireflyDrift" ? "ease-in-out" : "linear"}`;
+        L.appendChild(s);
+      }
+    }
+
+    // ======================= TIMELINE + LIGHTBOX =======================
+    function openLightbox(i) {
+      const m = POLAROID_MILESTONES[i], box = $("polaroidLightbox"), img = $("lightboxImg");
+      img.onerror = () => { img.onerror = null; img.src = placeholder(m.caption); };
+      img.src = m.photo;
+      $("lightboxDate").textContent = m.date;
+      $("lightboxCaption").textContent = m.caption;
+      box.classList.remove("hidden"); box.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+    function closePolaroidLightbox() {
+      const box = $("polaroidLightbox");
+      box.classList.add("hidden"); box.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+    window.closePolaroidLightbox = closePolaroidLightbox;
+
+    function renderTimeline() {
+      const list = $("polaroidTimelineList");
+      list.innerHTML = "";
+      POLAROID_MILESTONES.forEach((m, i) => {
+        const art = document.createElement("article");
+        art.className = "reveal-card";
+        art.innerHTML = `<button type="button" class="block w-full text-left ${m.tiltClass} active:scale-[0.99] transition cursor-pointer" aria-label="Phóng to ảnh: ${m.caption}">
+          <div class="bg-white p-3 pb-4 rounded-lg shadow-[0_12px_30px_rgba(42,33,29,0.14)] border border-brass/20">
+            <div class="aspect-[4/3] overflow-hidden rounded bg-cream-sand"><img loading="lazy" alt="${m.caption}" class="w-full h-full object-cover" /></div>
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <p class="font-hand text-xl text-ink-main leading-tight">${m.caption}</p>
+              <span class="shrink-0 font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${m.accentBadge}">${m.date}</span>
+            </div></div></button>`;
+        const img = art.querySelector("img");
+        img.onerror = () => { img.onerror = null; img.src = placeholder(m.caption); };
+        img.src = m.photo;
+        art.querySelector("button").addEventListener("click", () => openLightbox(i));
+        list.appendChild(art);
+      });
+    }
+
+    // ======================= THẺ LẬT =======================
+    function renderCards() {
+      const grid = $("impressionCardsGrid");
+      grid.innerHTML = "";
+      IMPRESSION_CARDS.forEach((c) => {
+        const el = document.createElement("div");
+        el.className = "flip-card";
+        el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-pressed", "false");
+        el.innerHTML = `<div class="flip-card-inner">
+          <div class="flip-face bg-cream-card border border-brass/30 shadow-[0_8px_22px_rgba(42,33,29,0.07)] p-5 flex flex-col justify-between">
+            <span class="self-start font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${c.badgeBg}">${c.num}</span>
+            <p class="font-serif italic text-xl font-semibold ${c.frontAccent}">${c.front}</p>
+            <span class="text-[11px] text-ink-muted">Chạm để lật ↻</span></div>
+          <div class="flip-face flip-face-back bg-gradient-to-br from-[#2F211E] to-[#4A2D28] text-[#FFFDF9] border border-brass/40 p-4 flex items-center overflow-y-auto">
+            <p class="text-[13px] sm:text-sm leading-relaxed">${c.back}</p></div></div>`;
+        const flip = () => { const f = el.classList.toggle("is-flipped"); el.setAttribute("aria-pressed", f); };
+        el.addEventListener("click", flip);
+        el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+        grid.appendChild(el);
+      });
+    }
+
+    // ======================= VOUCHER =======================
+    let claimed = [];
+    run("loadVouchers", () => {
+      const v = JSON.parse(ls.get(VOUCHER_STORAGE_KEY) || "[]");
+      if (Array.isArray(v)) claimed = v.filter((id) => DATE_VOUCHERS.some((d) => d.id === id));
+    });
+    function renderVouchers(animateId) {
+      const list = $("voucherList"), wallet = $("walletItemsContainer");
+      list.innerHTML = "";
+      DATE_VOUCHERS.forEach((v) => {
+        const got = claimed.includes(v.id), el = document.createElement("div");
+        el.className = "rounded-2xl bg-cream-card border border-brass/35 p-4 flex items-center gap-3 shadow-sm" + (animateId === v.id ? " voucher-claimed-anim" : "");
+        el.innerHTML = `<div class="flex-1 min-w-0">
+            <span class="font-mono text-[10px] font-semibold tracking-wider text-brass">${v.tag}</span>
+            <h3 class="font-serif text-base font-bold text-ink-main leading-snug mt-0.5">${v.title}</h3>
+            <p class="text-xs text-ink-sub mt-1 leading-relaxed">${v.desc}</p></div>
+          <button type="button" ${got ? "disabled" : ""} class="shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition ${got ? "bg-sage-soft text-sage cursor-default" : "bg-gradient-to-r from-terracotta to-burgundy text-[#FFFDF9] active:scale-95 cursor-pointer"}">${got ? "Đã nhận ✓" : "Nhận"}</button>`;
+        if (!got) el.querySelector("button").addEventListener("click", () => {
+          claimed.push(v.id); ls.set(VOUCHER_STORAGE_KEY, JSON.stringify(claimed)); renderVouchers(v.id);
+        });
+        list.appendChild(el);
+      });
+      wallet.innerHTML = "";
+      if (!claimed.length) {
+        wallet.innerHTML = '<p id="walletEmptyText" class="text-xs italic text-ink-muted py-2">Chưa có vé nào trong ví. Chọn nhận vé phía trên để cất dành nhé!</p>';
+      } else claimed.forEach((id) => {
+        const v = DATE_VOUCHERS.find((d) => d.id === id), row = document.createElement("div");
+        row.className = "flex items-center gap-2 rounded-xl bg-sage-soft/70 border border-sage/25 px-3 py-2 text-xs text-ink-main" + (animateId === id ? " voucher-claimed-anim" : "");
+        row.innerHTML = `<span>🎟️</span><span class="font-semibold">${v.title}</span>`;
+        wallet.appendChild(row);
+      });
+      $("walletCountBadge").textContent = claimed.length + " / " + DATE_VOUCHERS.length + " vé";
+    }
+
+    // ======================= BỐC QUẺ =======================
+    let lastWish = -1, wishCount = 0;
+    function drawFortune() {
+      let i; do { i = Math.floor(Math.random() * MONTH2_WISHES.length); } while (i === lastWish && MONTH2_WISHES.length > 1);
+      lastWish = i; wishCount++;
+      const card = $("fortuneResultCard");
+      card.classList.remove("hidden", "fortune-pop"); void card.offsetWidth; card.classList.add("fortune-pop");
+      $("fortuneIndexTag").textContent = "Quẻ #" + (i + 1);
+      $("fortuneWishText").textContent = MONTH2_WISHES[i];
+      $("drawFortuneBtn").lastElementChild.textContent = "Bốc lại quẻ khác";
+    }
+
+    // ======================= KẾT THÚC: NÚT NÉ & ĐỒNG Ý =======================
+    let accepted = false, evadeCount = 0;
+    function evade(e) {
+      if (accepted) return;
+      if (e && e.cancelable) e.preventDefault();
+      const arena = $("endingActionArena"), ev = $("evadeDeclineBtn"), acc = $("acceptBtn");
+      const a = arena.getBoundingClientRect(), b = ev.getBoundingClientRect(), c = acc.getBoundingClientRect();
+      const w = b.width, h = b.height;
+      const ar = { l: c.left - a.left - 8, t: c.top - a.top - 8, r: c.right - a.left + 8, b: c.bottom - a.top + 8 };
+      let x = 0, y = 0;
+      for (let k = 0; k < 20; k++) {
+        x = rand(0, Math.max(0, a.width - w)); y = rand(0, Math.max(0, a.height - h));
+        if (x + w < ar.l || x > ar.r || y + h < ar.t || y > ar.b) break;
+      }
+      ev.style.position = "absolute"; ev.style.left = x + "px"; ev.style.top = y + "px";
+      $("declineTeaseCaption").textContent = DECLINE_TEASES[evadeCount++ % DECLINE_TEASES.length];
+    }
+    function burstHearts() {
+      const r = $("acceptBtn").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let i = 0; i < 18; i++) {
+        const h = document.createElement("span"), ang = (Math.PI * 2 * i) / 18 + rand(-0.2, 0.2), d = rand(70, 170);
+        h.className = "burst-heart"; h.textContent = ["💗", "💖", "✨", "💕"][i % 4];
+        h.style.left = cx + "px"; h.style.top = cy + "px"; h.style.fontSize = rand(16, 28) + "px";
+        h.style.setProperty("--tx", Math.cos(ang) * d + "px"); h.style.setProperty("--ty", Math.sin(ang) * d + "px");
+        document.body.appendChild(h); setTimeout(() => h.remove(), 1200);
+      }
+    }
+    function showAccepted(withBurst) {
+      accepted = true;
+      if (withBurst && !reduceMotion) burstHearts();
+      $("evadeDeclineBtn").classList.add("hidden");
+      $("declineTeaseCaption").textContent = "";
+      const acc = $("acceptBtn"); acc.disabled = true; acc.textContent = "Đã đồng ý 💗"; acc.classList.add("opacity-80", "cursor-default");
+      $("acceptedConfirmationBox").classList.remove("hidden");
+    }
+    function initEnding() {
+      const ev = $("evadeDeclineBtn");
+      ["pointerenter", "pointerdown", "touchstart", "click", "focus"].forEach((t) => ev.addEventListener(t, evade, { passive: false }));
+      $("acceptBtn").addEventListener("click", () => { if (accepted) return; ls.set(ACCEPT_KEY, "1"); showAccepted(true); });
+      window.addEventListener("resize", () => { if (!accepted) { ev.style.position = ""; ev.style.left = ""; ev.style.top = ""; } });
+      if (ls.get(ACCEPT_KEY) === "1") showAccepted(false);
+    }
+
+    // ======================= HIỆN DẦN KHI CUỘN + THANH TIẾN TRÌNH =======================
+    function initReveal() {
+      const els = document.querySelectorAll(".reveal-card:not(.is-visible)");
+      if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("is-visible")); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      }), { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+      els.forEach((e) => io.observe(e));
+    }
+    function initScrollBar() {
+      const bar = $("scrollProgressBar"); let tick = false;
+      const upd = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + "%"; tick = false;
+      };
+      window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    }
+
+    // ======================= MÀN HÌNH KHÓA =======================
+    let unlocked = false;
+    function unlock(byUser) {
+      if (unlocked) return; unlocked = true;
+      ss.set(UNLOCK_KEY, "1");
+      const lock = $("lockScreen");
+      lock.style.transition = "opacity .5s ease"; lock.style.opacity = "0"; lock.style.pointerEvents = "none";
+      setTimeout(() => { lock.classList.add("hidden"); lock.setAttribute("aria-hidden", "true"); }, 520);
+      document.body.classList.remove("overflow-hidden");
+      $("mainExperience").classList.remove("hidden");
+      $("floatingBgmWidget").classList.remove("hidden");
+      window.scrollTo(0, 0);
+      run("counter", startCounter);
+      run("reveal", initReveal);
+      run("scrollbar", initScrollBar);
+      if (byUser) run("bgmPlay", () => bgm.play()); else run("bgmUi", () => bgm.ui());
+    }
+    function initLock() {
+      const form = $("unlockForm"), input = $("passcodeInput"), msg = $("lockErrorMsg");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = input.value.replace(/\D/g, "");
+        if (v.length >= 4) { msg.classList.add("hidden"); unlock(true); return; }
+        msg.textContent = "Nhập đủ 4 số rồi bấm mở khóa nha 💗";
+        msg.classList.remove("hidden");
+        input.value = "";
+        input.classList.remove("shake-x"); void input.offsetWidth; input.classList.add("shake-x");
+        input.focus();
+      });
+      input.addEventListener("input", () => $("lockErrorMsg").classList.add("hidden"));
+      $("fillHintCodeBtn").addEventListener("click", () => { input.value = PASSCODE; $("lockErrorMsg").classList.add("hidden"); input.focus(); });
+      if (ss.get(UNLOCK_KEY) === "1") unlock(false); else setTimeout(() => input.focus({ preventScroll: true }), 300);
+    }
+
+    // ======================= KHỞI ĐỘNG (mỗi phần chạy độc lập, một phần lỗi không làm hỏng phần khác) =======================
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      closePolaroidLightbox();
+      if (!voiceOn) setFocus(false);
+    });
+    function boot() {
+      run("lock", initLock);
+      run("bgm", () => bgm.init());
+      run("voice", initVoice);
+      run("particles", initParticles);
+      run("timeline", renderTimeline);
+      run("cards", renderCards);
+      run("vouchers", () => renderVouchers());
+      run("fortune", () => $("drawFortuneBtn").addEventListener("click", drawFortune));
+      run("ending", initEnding);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  </script>
+</body>
+</html>
